@@ -68,12 +68,17 @@ gh auth login
 
 ## 6. Instalar el método
 
-Dentro de Claude Code:
+Dentro de Claude Code, **un comando a la vez** (pega uno, Enter, espera a que termine, y luego el otro):
 
 ```text
 /plugin marketplace add chuyAguilar/metodo-claude
+```
+
+```text
 /plugin install metodo@metodo-claude
 ```
+
+Si se abre una ventana «Add Marketplace» pidiendo la fuente, escribe solo `chuyAguilar/metodo-claude` y Enter. Si dice que no lo encuentra (repo privado), usa la URL completa: `https://github.com/chuyAguilar/metodo-claude.git`.
 
 Sal con `/exit` y vuelve a abrir con `claude`.
 
