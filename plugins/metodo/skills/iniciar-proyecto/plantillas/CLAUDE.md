@@ -61,6 +61,8 @@ En el mismo cambio que la fase, antes de que el autor haga el commit:
 
 ## 6. Cómo reportar
 
+**Número con título.** Al autor, en el chat y en los reportes, toda meta, fase, entrada del BACKLOG, ADR o petición va con su número y su título corto, nunca el número solo: «Meta 78 · El kit OTA con los números del doctor», «fase 77.8 · La bisagra y los ejes», «B581 · El 3D se para 0.6 s la primera vez». El título es el del spec (`# Meta NNN — título`), el de la fase en `tasks.md`, el de la entrada del BACKLOG o el del ADR; una meta que aún no tiene spec lleva uno descriptivo marcado «(provisional)».
+
 Al final de cada fase, el reporte completo va a `Claude outputs/fases/<NNN>/<fase>.md`, fuera de git. Corto y sin adjetivos:
 
 - qué archivos cambiaron;
