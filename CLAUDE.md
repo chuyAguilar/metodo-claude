@@ -1,0 +1,51 @@
+# CLAUDE.md — instrucciones para Claude Code en metodo-claude
+
+Este repo **es** el método: el plugin `metodo` con la skill `iniciar-proyecto` y sus plantillas. Aquí no se aplica el método completo. Solo se usan sus piezas de registro (`CLAUDE.md`, `docs/BACKLOG.md`, `docs/DECISIONS.md`), sin agentes, sin hooks y sin specs. El método se prueba en un proyecto aparte, el sandbox (§4).
+
+## 1. Al arrancar
+
+1. Lee completo este archivo y `docs/BACKLOG.md` (primero su índice).
+2. Si el cambio toca una plantilla, lee la plantilla **y** la parte de `SKILL.md` que la nombra, antes de editar.
+3. `docs/DECISIONS.md` (cuando exista) por sección: el índice y solo el ADR que haga falta.
+
+## 2. Qué hay y dónde
+
+| Ruta | Qué es |
+| --- | --- |
+| `plugins/metodo/skills/iniciar-proyecto/SKILL.md` | El procedimiento: paso 0, marcadores, etapas 1-3 |
+| `plugins/metodo/skills/iniciar-proyecto/plantillas/` | Lo que se copia a cada proyecto. Es la fuente: se edita aquí, nunca en un proyecto que ya lo usa |
+| `plugins/metodo/.claude-plugin/plugin.json` y `.claude-plugin/marketplace.json` | Manifiestos; los dos llevan `version` |
+| `README.md` | Guía de instalación para el equipo (Windows) |
+| `CLAUDE.md`, `docs/` | El registro de cómo evoluciona el método. No se distribuyen: el plugin solo lleva `plugins/metodo/` |
+
+**En vivo.** En BigDaddy, `~/.claude/skills/iniciar-proyecto` es un symlink a la skill de este repo. Lo que se guarda aquí lo usa **de inmediato** cualquier sesión que corra `iniciar-proyecto`, aunque no esté commiteado. No dejes una plantilla a medio editar entre sesiones.
+
+## 3. El flujo de un cambio
+
+1. **Anotar.** Si el cambio no se hace ahora, va a `docs/BACKLOG.md` en ese momento. Si se hace ahora y es una decisión de diseño del método (una regla nueva, quitar un paso, cambiar un papel), se propone como ADR.
+2. **Proponer.** Qué archivos cambian y qué dirá cada uno, en una línea. El autor dice «autorizado».
+3. **Editar** la plantilla y, en el mismo cambio, todo lo que la nombra (§5).
+4. **Verificar** (§4).
+5. **Versionar.** Si el cambio toca `plugins/metodo/`, sube `version` en **los dos** manifiestos (semver: parche para redacción, menor para una regla o plantilla nueva, mayor si un proyecto ya montado tiene que migrar).
+6. **Commit y push.** Claude propone el título (español, imperativo, corto) y el `git add` exacto. Con el «autorizado» del autor, Claude hace el commit, con la línea `Co-Authored-By` del modelo de la sesión, y el `git push` a `main`. Sin autorización no hay commit. Nunca `--force`, `--amend` sobre lo ya subido ni reescribir el historial. (Distinto de las plantillas, donde el autor hace los commits sin coautor: §5.)
+
+## 4. Verificación
+
+Antes de dar un cambio por terminado, y reportar cada número:
+
+```bash
+timeout 120 python3 -m unittest discover -s plugins/metodo/skills/iniciar-proyecto/plantillas/hooks -p "test_*.py"
+timeout 60 claude plugin validate .
+```
+
+- Que cada `{{MARCADOR}}` usado en `plantillas/` esté en la tabla de marcadores de `SKILL.md`, y al revés.
+- Que ninguna línea de `plantillas/` ni de `SKILL.md` pase de 2 000 caracteres.
+- **Sandbox** (`~/Dev/metodo-sandbox`, desechable): si el cambio altera lo que se genera en un proyecto, se corre ahí `iniciar-proyecto` (o la etapa afectada) y se revisa lo generado. El sandbox no se commitea a este repo.
+
+## 5. Reglas
+
+- **Una sola fuente.** Una regla vive en un solo archivo. Si una plantilla nueva entra o sale, cambian en el mismo cambio: la tabla de su etapa en `SKILL.md`, la tabla «Una sola fuente por cosa» si aplica, y la descripción del plugin en los manifiestos si cambia lo que monta.
+- **Plantilla ≠ este repo.** Las reglas de las plantillas son para los proyectos que las usan; aquí mandan las de este archivo (por ejemplo, quién hace los commits). No copies a la raíz `.claude/agents/`, `.claude/settings.json` ni hooks.
+- **Alcance.** Lo que convendría y no se pidió va al BACKLOG, no al cambio.
+- **Los nombres.** Toda entrada del BACKLOG o ADR se nombra con número y título: «B1 · La versión no sube con los cambios».
+- **Idioma.** Español para personas, también los commits. Los identificadores, como estén.
