@@ -6,7 +6,7 @@ Este repo **es** el método: el plugin `metodo` con la skill `iniciar-proyecto` 
 
 1. Lee completo este archivo y `docs/BACKLOG.md` (primero su índice).
 2. Si el cambio toca una plantilla, lee la plantilla **y** la parte de `SKILL.md` que la nombra, antes de editar.
-3. `docs/DECISIONS.md` (cuando exista) por sección: el índice y solo el ADR que haga falta.
+3. `docs/DECISIONS.md` por sección: el índice y solo el ADR que haga falta.
 
 ## 2. Qué hay y dónde
 
@@ -14,7 +14,7 @@ Este repo **es** el método: el plugin `metodo` con la skill `iniciar-proyecto` 
 | --- | --- |
 | `plugins/metodo/skills/iniciar-proyecto/SKILL.md` | El procedimiento: paso 0, marcadores, etapas 1-3 |
 | `plugins/metodo/skills/iniciar-proyecto/plantillas/` | Lo que se copia a cada proyecto. Es la fuente: se edita aquí, nunca en un proyecto que ya lo usa |
-| `plugins/metodo/.claude-plugin/plugin.json` y `.claude-plugin/marketplace.json` | Manifiestos; los dos llevan `version` |
+| `plugins/metodo/.claude-plugin/plugin.json` y `.claude-plugin/marketplace.json` | Manifiestos; solo `plugin.json` lleva `version` |
 | `README.md` | Guía de instalación para el equipo (Windows) |
 | `CLAUDE.md`, `docs/` | El registro de cómo evoluciona el método. No se distribuyen: el plugin solo lleva `plugins/metodo/` |
 
@@ -26,7 +26,7 @@ Este repo **es** el método: el plugin `metodo` con la skill `iniciar-proyecto` 
 2. **Proponer.** Qué archivos cambian y qué dirá cada uno, en una línea. El autor dice «autorizado».
 3. **Editar** la plantilla y, en el mismo cambio, todo lo que la nombra (§5).
 4. **Verificar** (§4).
-5. **Versionar.** Si el cambio toca `plugins/metodo/`, sube `version` en **los dos** manifiestos (semver: parche para redacción, menor para una regla o plantilla nueva, mayor si un proyecto ya montado tiene que migrar).
+5. **Versionar** (ADR-001 · Cómo se versiona el plugin). El equipo solo recibe un cambio cuando sube `version`, y vive **solo** en `plugins/metodo/.claude-plugin/plugin.json`: la entrada de `marketplace.json` no la lleva. Se sube cuando el autor decide entregar al equipo, no en cada commit; varios commits pueden ir en una versión. Semver: parche para redacción, menor para una regla o plantilla nueva, mayor si un proyecto ya montado tiene que migrar. Al cerrar una tarea que tocó `plugins/metodo/` sin subir la versión, Claude lo dice: «hay cambios sin entregar desde la X.Y.Z».
 6. **Commit y push.** Claude propone el título (español, imperativo, corto) y el `git add` exacto. Con el «autorizado» del autor, Claude hace el commit, con la línea `Co-Authored-By` del modelo de la sesión, y el `git push` a `main`. Sin autorización no hay commit. Nunca `--force`, `--amend` sobre lo ya subido ni reescribir el historial. (Distinto de las plantillas, donde el autor hace los commits sin coautor: §5.)
 
 ## 4. Verificación

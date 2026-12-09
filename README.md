@@ -106,11 +106,17 @@ claude --agent direccion
 
 ## 9. Cuando haya cambios del método
 
-Dentro de Claude Code:
+Te avisarán con el número de la versión nueva (por ejemplo, «ya está la 1.1.0»). En PowerShell, uno a la vez:
 
-```text
-/plugin marketplace update metodo-claude
+```powershell
+claude plugin marketplace update metodo-claude
 ```
+
+```powershell
+claude plugin update metodo@metodo-claude
+```
+
+El primero trae la lista nueva; el segundo instala la versión nueva. Si dice «already at the latest version», ya la tenías. Cierra y vuelve a abrir Claude Code.
 
 ## Si algo falla
 
@@ -121,4 +127,4 @@ claude update
 
 ---
 
-**Para quien mantiene el repo:** la skill está en `plugins/metodo/skills/iniciar-proyecto/`. En cada cambio, sube `version` en `plugins/metodo/.claude-plugin/plugin.json` y en `.claude-plugin/marketplace.json`, y valida con `claude plugin validate .`.
+**Para quien mantiene el repo:** la skill está en `plugins/metodo/skills/iniciar-proyecto/`. Para que el equipo reciba los cambios, sube `version` **solo** en `plugins/metodo/.claude-plugin/plugin.json` (la entrada de `.claude-plugin/marketplace.json` no lleva `version`) y valida con `claude plugin validate .`. Sin subir la versión, nadie recibe nada. El detalle está en `CLAUDE.md` y en ADR-001 de `docs/DECISIONS.md`.

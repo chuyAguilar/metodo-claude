@@ -10,8 +10,7 @@
     {
       "name": "metodo",
       "source": "./plugins/metodo",
-      "description": "Skill iniciar-proyecto: monta constitución, CLAUDE.md, memory.md, specs, BACKLOG, agentes por papel, skills planear/fase/cerrar-fase y hooks.",
-      "version": "1.0.0"
+      "description": "Skill iniciar-proyecto: monta constitución, CLAUDE.md, memory.md, specs, BACKLOG, agentes por papel, skills planear/fase/cerrar-fase y hooks."
     }
   ]
 }
