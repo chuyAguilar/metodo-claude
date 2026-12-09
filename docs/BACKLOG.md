@@ -9,14 +9,15 @@
 - **Baja:** espera a tener datos, o solo se hace si llega a estorbar.
 
 Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué haría falta para cerrarla.
-Última actualización: 2026-12-08 (se cierra B1).
+Última actualización: 2026-12-08 (se añade B5).
 
 ## Índice de lo abierto
 
-*Alta: 0 · Media: 2 · Baja: 1.*
+*Alta: 0 · Media: 3 · Baja: 1.*
 
 - B2 · Falta el sandbox para probar el método · media
 - B3 · La coherencia entre SKILL.md y plantillas se revisa a mano · media
+- B5 · Las reglas nuevas no llegan a los proyectos ya montados · media
 - B4 · El README solo cubre Windows · baja
 
 ## Abiertos
@@ -34,6 +35,13 @@ Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué har�
 - Por qué queda: hoy cuadran (verificado 2026-12-08: 18 marcadores, todos en la tabla; ninguna línea larga). Con pocos cambios, basta a mano.
 - De dónde viene: montaje de este registro, 2026-12-08.
 - Qué haría falta: un script `scripts/revisar.py` (solo biblioteca estándar) que haga las tres comprobaciones y salga con código distinto de 0 si falla alguna.
+
+### B5 · Las reglas nuevas no llegan a los proyectos ya montados · media
+
+- Qué es: `iniciar-proyecto` copia las plantillas una sola vez. Al subir de versión, un proyecto ya montado conserva sus copias viejas (`CLAUDE.md`, agentes, skills, hooks). Ejemplo: la regla «Número con título» de la 1.1.0 no llega a ningún proyecto montado con la 1.0.0.
+- Por qué queda: hoy se resuelve a mano (copiar el párrafo), y con una sola regla nueva basta.
+- De dónde viene: el autor, al revisar qué entregó la 1.1.0, 2026-12-08.
+- Qué haría falta: decidir con un ADR entre (a) notas de versión que digan qué copiar a mano, (b) una etapa o skill «actualizar-proyecto» que compare las copias del proyecto con las plantillas y proponga los cambios sin pisar lo propio, o (c) que el proyecto guarde de qué versión salió para saber qué le falta. Probarlo en el sandbox (B2 · Falta el sandbox para probar el método).
 
 ### B4 · El README solo cubre Windows · baja
 
