@@ -9,15 +9,17 @@
 - **Baja:** espera a tener datos, o solo se hace si llega a estorbar.
 
 Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué haría falta para cerrarla.
-Última actualización: 2026-12-08 (se añade B5).
+Última actualización: 2026-12-11 (se añaden B6 y B7; B3 y B5 reciben cómo cerrarlas, de la revisión de herramientas de agentes).
 
 ## Índice de lo abierto
 
-*Alta: 0 · Media: 3 · Baja: 1.*
+*Alta: 0 · Media: 5 · Baja: 1.*
 
 - B2 · Falta el sandbox para probar el método · media
 - B3 · La coherencia entre SKILL.md y plantillas se revisa a mano · media
 - B5 · Las reglas nuevas no llegan a los proyectos ya montados · media
+- B6 · La plantilla del spec cita el principio 7 para lo medible, y es el 4 · media
+- B7 · Ideas de otros sistemas de agentes que valdría llevar a las plantillas · media
 - B4 · El README solo cubre Windows · baja
 
 ## Abiertos
@@ -34,14 +36,32 @@ Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué har�
 - Qué es: las comprobaciones de `CLAUDE.md` §4 (marcadores en las dos direcciones, líneas de menos de 2 000 caracteres, que las tablas de etapas nombren cada archivo de `plantillas/`) se hacen hoy con `grep` y `awk` sueltos.
 - Por qué queda: hoy cuadran (verificado 2026-12-08: 18 marcadores, todos en la tabla; ninguna línea larga). Con pocos cambios, basta a mano.
 - De dónde viene: montaje de este registro, 2026-12-08.
-- Qué haría falta: un script `scripts/revisar.py` (solo biblioteca estándar) que haga las tres comprobaciones y salga con código distinto de 0 si falla alguna.
+- Qué haría falta: un script `scripts/revisar.py` (solo biblioteca estándar) que haga las tres comprobaciones y salga con código distinto de 0 si falla alguna. Modelo a seguir: los validadores de `addyosmani/agent-skills` (`scripts/validate-*.js`: versión en los manifiestos, referencias rotas, formato de skills). Sumarle dos comprobaciones: que `version` viva solo en `plugin.json` (ADR-001 · Cómo se versiona el plugin) y que cada «principio N» citado en `plantillas/` exista en la constitución, que habría detectado B6. Su nivel de evals (cada skill con `claude -p` en un repo desechable) es la forma automática de B2 · Falta el sandbox para probar el método, a pedido porque gasta tokens. Revisión del 2026-12-11.
 
 ### B5 · Las reglas nuevas no llegan a los proyectos ya montados · media
 
 - Qué es: `iniciar-proyecto` copia las plantillas una sola vez. Al subir de versión, un proyecto ya montado conserva sus copias viejas (`CLAUDE.md`, agentes, skills, hooks). Ejemplo: la regla «Número con título» de la 1.1.0 no llega a ningún proyecto montado con la 1.0.0.
 - Por qué queda: hoy se resuelve a mano (copiar el párrafo), y con una sola regla nueva basta.
 - De dónde viene: el autor, al revisar qué entregó la 1.1.0, 2026-12-08.
-- Qué haría falta: decidir con un ADR entre (a) notas de versión que digan qué copiar a mano, (b) una etapa o skill «actualizar-proyecto» que compare las copias del proyecto con las plantillas y proponga los cambios sin pisar lo propio, o (c) que el proyecto guarde de qué versión salió para saber qué le falta. Probarlo en el sandbox (B2 · Falta el sandbox para probar el método).
+- Qué haría falta: decidir con un ADR entre (a) notas de versión que digan qué copiar a mano, (b) una etapa o skill «actualizar-proyecto» que compare las copias del proyecto con las plantillas y proponga los cambios sin pisar lo propio, o (c) que el proyecto guarde de qué versión salió para saber qué le falta. Probarlo en el sandbox (B2 · Falta el sandbox para probar el método). Para (c), una forma concreta (idea del registro de instalación de Ruflo): al terminar cada etapa, `iniciar-proyecto` escribe `.claude/metodo.json` con la versión del plugin y el sha256 de cada archivo copiado ya con los marcadores llenos. Una «actualizar-proyecto» compara: si el hash no cambió, el proyecto no tocó ese archivo y se puede reemplazar; si cambió, propone un diff. Ya tiene efecto (verificado 2026-12-11): «Número con título» está en SegmentadorDicom, pero falta en NavegaciónFemto y PoyectoNavegacion.
+
+### B6 · La plantilla del spec cita el principio 7 para lo medible, y es el 4 · media
+
+- Qué es: `plantillas/spec/spec.md:15` dice «medible (principio 7)», pero «Medir antes de decidir» es el principio 4 (`plantillas/docs/constitution.md:31`). Cada proyecto que monta el método copia la cita equivocada.
+- Por qué queda: se encontró en una revisión de solo lectura; el cambio necesita el flujo de §3, con versión de parche.
+- De dónde viene: revisión de herramientas de agentes frente al método, 2026-12-11.
+- Qué haría falta: corregir el número en la plantilla, buscar otras citas de «principio N» en `plantillas/` y `SKILL.md`, y revisar si los proyectos ya montados copiaron la cita (va con B5 · Las reglas nuevas no llegan a los proyectos ya montados).
+
+### B7 · Ideas de otros sistemas de agentes que valdría llevar a las plantillas · media
+
+- Qué es: ECC, oh-my-claudecode, Superpowers, Ruflo y agent-skills duplican los papeles, los hooks y la memoria del método, y varios se saltan las dos paradas del autor (`/autopilot`, `/build auto`, commits del agente). **No se instalan.** De ellos salen cuatro ideas que sí caben como texto:
+  1. «Una sola autoridad de bucle por sesión» (oh-my-claudecode): la dirección es el único bucle, sin `/loop` ni otro orquestador dentro. Va en `plantillas/CLAUDE.md` §4.
+  2. «Sin arreglo sin causa» (`systematic-debugging` de Superpowers): si una fase arregla un fallo, su primera casilla es la prueba que lo reproduce y falla; el cierre es que pase. Más el «scope check» de `writing-plans`: si el spec cubre subsistemas independientes, el plan propone partirlo. Va en `planear.md` y `spec/plan.md`.
+  3. Reglas de cambios quirúrgicos para `desarrollo.md`: cada línea cambiada se traza al plan; lo que el cambio dejó sin uso se quita y lo ajeno va al BACKLOG; nada de abstracciones que el plan no pide. Se toman de `andrej-karpathy-skills`, parafraseadas porque ese repo no tiene licencia.
+  4. El agente `requisitos` en plantilla, con la técnica de `interview-me` (agent-skills): una hipótesis con confianza, cada pregunta con «mi apuesta» y parar cerca del 95 %. Toma como base el que ya funciona en SegmentadorDicom.
+- Por qué queda: cada idea cambia una plantilla y necesita su ADR o «autorizado».
+- De dónde viene: revisión de herramientas guardadas, 2026-12-11. El análisis completo está en `~/Dev/personal/instagram-guardados/proyectos/metodo-claude.md`.
+- Qué haría falta: elegir cuáles entran, una por cambio, con versión menor. Opcional, cuando exista B2 · Falta el sandbox para probar el método: correr AgentShield (de ECC, con `npx` puntual) sobre el `.claude/` del sandbox como auditoría de los hooks.
 
 ### B4 · El README solo cubre Windows · baja
 
