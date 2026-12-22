@@ -39,8 +39,8 @@ Una tabla con todos los cambios (id y título, archivo, estado) y, debajo, el di
 
 1. Aplica solo lo autorizado, con la herramienta de edición, sin tocar nada fuera del lugar indicado. **Primero lo de `.claude/`**: Claude Code pide permiso aparte para escribir ahí, y es lo que más puede salir negado.
 2. **Si una escritura sale negada, no dejes el proyecto a medias.** Una regla sin la skill que la cumple (1.2.0-a sin 1.2.0-f) promete algo que no pasa. Deshaz con la herramienta de edición lo que esta corrida ya aplicó (el árbol estaba limpio en esos archivos: paso 0), no escribas `metodo.json` y di qué se negó y cómo darle permiso.
-3. Escribe `.claude/metodo.json`, lo último.
-4. Si tocaste algo de `.claude/hooks/`, corre las pruebas de los hooks del proyecto (como dice su `CLAUDE.md`); si fallan, deshaz ese cambio y dilo.
+3. **Corre las pruebas del proyecto que leen lo que tocaste**, no solo las de los hooks: busca en sus carpetas de pruebas las rutas de los archivos aplicados (`.claude/agents`, `.claude/skills`, `.claude/hooks`, `CLAUDE.md`, `specs/_plantilla`) y córrelas como dice su `CLAUDE.md`. Un proyecto puede tener sus propios topes, por ejemplo al tamaño del cuerpo de un agente. Si una falla por el cambio, no toques la prueba: propón al autor el mismo cambio con menos palabras (la versión corta de su entrada en §5, si la trae), aplícalo solo con su «autorizado» y vuelve a correrla. Si ni así pasa, deshaz ese cambio y dilo. Si no pudiste correrlas, dilo en el reporte.
+4. Escribe `.claude/metodo.json`, lo último.
 5. Comprueba que ninguna línea de lo que tocaste pasa de 2 000 caracteres y que no quedó ningún `{{`.
 
 ## 4. Al terminar
@@ -125,6 +125,7 @@ Cada cambio dice:
 - **Archivo:** `.claude/agents/direccion.md` (etapa 2).
 - **Dónde:** el `description` del frontmatter y el primer párrafo del cuerpo.
 - **Texto:** en el `description`, «ni ejecuta skills.» pasa a «ni ejecuta skills, salvo `/metodo:retomar`, que solo lee.». En el cuerpo, tras «si el autor te pide «/fase 3», se lo lanzas a `desarrollo`.», agrega «La excepción es `/metodo:retomar` cuando el autor la escribe: solo lee y le resume dónde está el proyecto.».
+- **Corto** (si el proyecto limita el tamaño del cuerpo): en lugar de agregar la frase, la del cuerpo «ni ejecutas skills: si el autor te pide «/fase 3», se lo lanzas a `desarrollo`.» pasa a «ni corres skills salvo `/metodo:retomar`, que solo lee; «/fase 3» se lo lanzas a `desarrollo`.».
 - **Huella:** `/metodo:retomar`
 
 ### 1.1.0 · 2026-12-08
