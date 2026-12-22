@@ -144,6 +144,8 @@ Lo hace `/metodo:actualizar-proyecto`, que solo corre cuando el autor la escribe
 3. Propone los diffs y aplica solo lo autorizado, primero `.claude/`. Si algo sale negado, deshace lo suyo (`:34-44`).
 4. El commit lo hace el autor (`:46-50`).
 
+La forma guiada es `/metodo:actualizar-metodo` (`plugins/metodo/skills/actualizar-metodo/SKILL.md`). Se escribe en la sesión donde se trabaja y decide el momento con una tabla: ahora si la última fase tiene su commit, si no al cerrar la fase en curso. Actualiza el plugin y deja tres bloques para pegar: `/exit`, `claude "/metodo:actualizar-proyecto"` y `claude --agent direccion "/metodo:retomar"` (ADR-005).
+
 ### 5.4 Cambiar el método (en este repo)
 
 `CLAUDE.md:25-32` define seis pasos:

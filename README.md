@@ -114,7 +114,17 @@ Te dice qué está pasando, qué sigue y qué espera de ti. Solo lee: no cambia 
 
 ## 9. Cuando haya cambios del método
 
-Te avisarán con el número de la versión nueva (por ejemplo, «ya está la 1.1.0»). En PowerShell, uno a la vez:
+Te avisarán con el número de la versión nueva (por ejemplo, «ya está la 1.1.0»).
+
+**La forma corta.** En la sesión donde trabajas, también en la de dirección, escribe:
+
+```text
+/metodo:actualizar-metodo
+```
+
+Revisa en qué vas, espera a que la fase en curso tenga su commit, actualiza el plugin y te da los comandos para pegar hasta que vuelvas a trabajar donde ibas. Si prefieres hacerlo a mano, o si tu versión del plugin todavía no trae ese comando, sigue estos pasos.
+
+**A mano.** En PowerShell, uno a la vez:
 
 ```powershell
 claude plugin marketplace update metodo-claude

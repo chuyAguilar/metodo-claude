@@ -60,6 +60,17 @@ Cada cambio dice:
 - **Texto:** lo que se agrega o cambia, tal cual. Un `{{MARCADOR}}` se llena con el valor que el proyecto ya usa. Si es un marcador nuevo que el proyecto no tiene, pregúntale su valor al autor en la propuesta.
 - **Huella:** un fragmento que, si ya está en el archivo, dice que el cambio está aplicado.
 
+### 1.5.0 · 2026-12-22
+
+La dirección corre `/metodo:actualizar-metodo` cuando el autor la escribe: elige el momento seguro para pausar, actualiza el plugin y guía al autor por la actualización y de vuelta al trabajo (ADR-005 del método). La skill vive en el plugin; aquí solo cambia la excepción de la dirección.
+
+#### 1.5.0-a · La dirección corre también `/metodo:actualizar-metodo`
+
+- **Archivo:** `.claude/agents/direccion.md` (etapa 2).
+- **Dónde:** la `description` del frontmatter y, en el cuerpo, la frase de la excepción a «no ejecutas skills».
+- **Texto:** en la `description`, «salvo `/metodo:retomar`, que solo lee.» pasa a «salvo `/metodo:retomar`, que solo lee, y `/metodo:actualizar-metodo`, que elige cuándo pausar para actualizar el método.». En el cuerpo, «La excepción es `/metodo:retomar` cuando el autor la escribe: solo lee y le resume dónde está el proyecto.» pasa a «Las excepciones son dos, y solo cuando el autor las escribe: `/metodo:retomar`, que solo lee y le resume dónde está el proyecto, y `/metodo:actualizar-metodo`, con la que eliges el momento seguro para pausar, actualizas el plugin y le das los pasos para actualizar el proyecto y volver.». Si el proyecto renombró el comando (sin el prefijo `metodo:`), usa su forma.
+- **Huella:** `/metodo:actualizar-metodo`
+
 ### 1.4.0 · 2026-12-21
 
 El modelo de cada fase sale de su peso en el plan: una ligera va entera con un modelo intermedio; una pesada, en dos tiempos, «implementa» con el fuerte y «verifica» con uno barato (ADR-004 del método). `{{MODELO_DESARROLLO}}` es el `model` que ya tiene `.claude/agents/desarrollo.md`; `{{MODELO_LIGERA}}` y `{{MODELO_VERIFICA}}` son nuevos: pregúntaselos al autor en la propuesta (referencia `opus` y `sonnet`, como alias). Si el proyecto ya elige el modelo por fase con reglas propias, lo más probable es «Ya está, con otras palabras» o «Choca»: compáralo punto por punto y cita sus líneas. Los planes ya escritos no se tocan: sus fases sin peso cuentan como pesadas (dos lanzamientos cada una). Díselo al autor y, si quiere pesos en el plan activo, que la dirección relance `planear` con ese cambio.

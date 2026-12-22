@@ -15,12 +15,13 @@ Este repo **es** el método: el plugin `metodo` con la skill `iniciar-proyecto` 
 | `plugins/metodo/skills/iniciar-proyecto/SKILL.md` | El procedimiento: paso 0, marcadores, etapas 1-3 |
 | `plugins/metodo/skills/iniciar-proyecto/plantillas/` | Lo que se copia a cada proyecto. Es la fuente: se edita aquí, nunca en un proyecto que ya lo usa |
 | `plugins/metodo/skills/retomar/SKILL.md` | La skill `/metodo:retomar`: no se copia, la usa cada proyecto desde el plugin (ADR-002 · El resumen para retomar vive en el plugin, no en las plantillas) |
+| `plugins/metodo/skills/actualizar-metodo/SKILL.md` | La skill `/metodo:actualizar-metodo`: elige cuándo pausar, actualiza el plugin y guía al autor por `actualizar-proyecto` y de vuelta al trabajo (ADR-005 · Actualizar el método a mitad del trabajo con una pausa guiada) |
 | `plugins/metodo/skills/actualizar-proyecto/SKILL.md` | La skill `/metodo:actualizar-proyecto`. Su §5 es **la lista de cambios de plantillas, versión por versión**: lleva a los proyectos ya montados lo que cambió (ADR-003 · Los cambios llegan a los proyectos ya montados con una skill que trae su lista) |
 | `plugins/metodo/.claude-plugin/plugin.json` y `.claude-plugin/marketplace.json` | Manifiestos; solo `plugin.json` lleva `version` |
 | `README.md` | Guía de instalación para el equipo (Windows) |
 | `CLAUDE.md`, `docs/` | El registro de cómo evoluciona el método. No se distribuyen: el plugin solo lleva `plugins/metodo/` |
 
-**En vivo.** En BigDaddy, `~/.claude/skills/iniciar-proyecto`, `~/.claude/skills/retomar` y `~/.claude/skills/actualizar-proyecto` son symlinks a las skills de este repo (el plugin no está instalado ahí; los comandos van sin el prefijo `metodo:`). Lo que se guarda aquí lo usa **de inmediato** cualquier sesión que corra esas skills, aunque no esté commiteado. Una skill nueva del plugin necesita su symlink para usarse en BigDaddy. No dejes una plantilla a medio editar entre sesiones.
+**En vivo.** En BigDaddy, `~/.claude/skills/iniciar-proyecto`, `~/.claude/skills/retomar`, `~/.claude/skills/actualizar-proyecto` y `~/.claude/skills/actualizar-metodo` son symlinks a las skills de este repo (el plugin no está instalado ahí; los comandos van sin el prefijo `metodo:`). Lo que se guarda aquí lo usa **de inmediato** cualquier sesión que corra esas skills, aunque no esté commiteado. Una skill nueva del plugin necesita su symlink para usarse en BigDaddy. No dejes una plantilla a medio editar entre sesiones.
 
 ## 3. El flujo de un cambio
 

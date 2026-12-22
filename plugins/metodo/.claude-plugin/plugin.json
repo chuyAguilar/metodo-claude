@@ -1,6 +1,6 @@
 {
   "name": "metodo",
-  "description": "Monta en un proyecto la forma de trabajo del equipo con Claude Code, por etapas y con autorización del autor en cada una (el modelo de cada fase sale de su peso en el plan), resume con /metodo:retomar dónde está cada proyecto y lleva a los proyectos ya montados los cambios del método con /metodo:actualizar-proyecto.",
+  "description": "Monta en un proyecto la forma de trabajo del equipo con Claude Code, por etapas y con autorización del autor en cada una (el modelo de cada fase sale de su peso en el plan), resume con /metodo:retomar dónde está cada proyecto y lleva a los proyectos ya montados los cambios del método con /metodo:actualizar-proyecto, o con /metodo:actualizar-metodo, que elige cuándo pausar y guía hasta volver al trabajo.",
   "version": "1.4.0",
   "author": {
     "name": "chuyAguilar"
