@@ -20,7 +20,7 @@ Este repo **es** el método: el plugin `metodo` con la skill `iniciar-proyecto` 
 | `README.md` | Guía de instalación para el equipo (Windows) |
 | `CLAUDE.md`, `docs/` | El registro de cómo evoluciona el método. No se distribuyen: el plugin solo lleva `plugins/metodo/` |
 
-**En vivo.** En BigDaddy, `~/.claude/skills/iniciar-proyecto` es un symlink a la skill de este repo. Lo que se guarda aquí lo usa **de inmediato** cualquier sesión que corra `iniciar-proyecto`, aunque no esté commiteado. No dejes una plantilla a medio editar entre sesiones.
+**En vivo.** En BigDaddy, `~/.claude/skills/iniciar-proyecto`, `~/.claude/skills/retomar` y `~/.claude/skills/actualizar-proyecto` son symlinks a las skills de este repo (el plugin no está instalado ahí; los comandos van sin el prefijo `metodo:`). Lo que se guarda aquí lo usa **de inmediato** cualquier sesión que corra esas skills, aunque no esté commiteado. Una skill nueva del plugin necesita su symlink para usarse en BigDaddy. No dejes una plantilla a medio editar entre sesiones.
 
 ## 3. El flujo de un cambio
 
