@@ -12,7 +12,7 @@ Planea la meta. No escribas código.
    - lo leído, con el commit de HEAD;
    - los archivos que crearás o modificarás;
    - las funciones y clases nuevas o cambiadas, con su firma;
-   - las fases, cada una con su nombre descriptivo (`CLAUDE.md` §4, «Los nombres»), su criterio de cierre medible y cómo se mide;
+   - las fases, cada una con su nombre descriptivo (`CLAUDE.md` §4, «Los nombres»), su criterio de cierre medible, cómo se mide y su peso, en el encabezado con el formato de la plantilla y con una línea de por qué: «pesada» si trae lógica nueva, un fallo sin causa conocida o toca lo que ya funcionaba ({{COMPROBACION_NO_CAMBIO}}); «ligera» si son textos, mover código sin cambiar lógica, ajustes o un caso más. Si dudas, pesada;
    - lo que irá a `docs/BACKLOG.md`, con su prioridad;
    - los ADR que propones, si hay una decisión no trivial (no los escribas);
    - las preguntas abiertas;

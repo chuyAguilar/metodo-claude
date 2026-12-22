@@ -4,7 +4,9 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -97,6 +99,126 @@ class PorRol(unittest.TestCase):
         r = subprocess.run([sys.executable, os.path.join(AQUI, "por_rol.py")], input=json.dumps(escribe("a.md")),
                            capture_output=True, text=True, timeout=30)
         self.assertIn('"deny"', r.stdout)
+
+
+PLAN = """# Plan — Meta 001
+
+## Fases
+
+### Fase 8 · El aviso corto — ligera
+### Fase 83 · La regla nueva — pesada
+### 8.1 · Un ajuste de textos — ligera
+### 83.7 · Hueso relleno en el panel — pesada
+### Fase 9 · Sin peso escrito
+### Fase 10 · Con guion corto - ligera
+
+```
+### Fase 11 · Un ejemplo dentro de un bloque — ligera
+```
+"""
+TAREAS = """Plan autorizado por el autor el 2026-12-21.
+
+- [x] **Fase 83 · La regla nueva.** Criterio: *el del plan.*
+- [ ] **83.7 · Hueso relleno en el panel.** Criterio: *el del plan.*
+"""
+M = por_rol.MODELOS
+
+
+class Lanzamientos(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.base = self.dir.name.replace("\\", "/")
+        os.makedirs(os.path.join(self.base, "specs", "001-x"))
+        for nombre, texto in (("memory.md", "- Spec activo: `specs/001-x/`.\n"),
+                              ("specs/001-x/plan.md", PLAN), ("specs/001-x/tasks.md", TAREAS)):
+            with open(os.path.join(self.base, nombre), "w", encoding="utf-8") as f:
+                f.write(texto)
+        self.env = mock.patch.dict(os.environ, {}, clear=False)
+        self.env.start()
+        os.environ.pop("CLAUDE_PROJECT_DIR", None)  # la raiz sale del cwd del JSON
+
+    def tearDown(self):
+        self.env.stop()
+        self.dir.cleanup()
+
+    def lanza(self, prompt, model=None, tipo="desarrollo", herramienta="Agent"):
+        entrada = {"prompt": prompt, "subagent_type": tipo, "description": "x"}
+        if model:
+            entrada["model"] = model
+        return por_rol.decide("direccion", {"tool_name": herramienta, "tool_input": entrada, "cwd": self.base})
+
+    def test_cada_paso_con_su_modelo_pasa(self):
+        for prompt, model in [("Fase: 83 · Paso: implementa", M["implementa"]),
+                              ("Fase: 83 · Paso: verifica\nmira la nota", M["verifica"]),
+                              ("Fase: 8 · Paso: ligera", M["ligera"]), ("Fase: 83.7 · Paso: respaldo", M["ligera"]),
+                              ("Fase: 8.1 · Paso: encargo\nfalta X", M["verifica"]),
+                              ("Fase: 83 · Paso: encargo", M["ligera"]), ("Paso: cerrar", M["verifica"])]:
+            self.assertIsNone(self.lanza(prompt, model), prompt)
+
+    def test_sin_contrato_sin_model_o_con_otro_modelo_niega(self):
+        self.assertIn("primera linea", self.lanza("/fase 83 implementa", M["implementa"]))
+        self.assertIn("Falta `model`", self.lanza("Fase: 83 · Paso: implementa"))
+        self.assertIsNotNone(self.lanza("Fase: 83 · Paso: verifica", "haiku"))
+        self.assertIsNotNone(self.lanza("Fase: 83 · Paso: dale", M["ligera"]))
+        self.assertIsNotNone(self.lanza("Paso: implementa", M["implementa"]))
+        self.assertIsNotNone(self.lanza("Fase: 8 · Paso: cerrar", M["verifica"]))
+
+    def test_el_paso_tiene_que_ser_del_peso_de_la_fase(self):
+        self.assertIsNotNone(self.lanza("Fase: 83 · Paso: ligera", M["ligera"]))
+        self.assertIsNotNone(self.lanza("Fase: 8 · Paso: implementa", M["implementa"]))
+        self.assertIsNotNone(self.lanza("Fase: 8 · Paso: respaldo", M["ligera"]))
+
+    def test_una_pesada_sin_marcar_no_va_como_encargo(self):
+        self.assertIn("implementa", self.lanza("Fase: 83.7 · Paso: encargo", M["ligera"]))
+
+    def test_cerrar_nunca_con_el_modelo_de_implementa(self):
+        with mock.patch.dict(por_rol.MODELOS, {"implementa": "fable", "ligera": "sonnet", "verifica": "sonnet"}):
+            self.assertIsNotNone(self.lanza("Paso: cerrar", "fable"))
+            self.assertIsNone(self.lanza("Paso: cerrar", "sonnet"))
+        with mock.patch.dict(por_rol.MODELOS, {"implementa": "opus", "ligera": "opus", "verifica": "opus"}):
+            self.assertIsNone(self.lanza("Paso: cerrar", "opus"))
+
+    def test_el_id_coincide_exacto(self):
+        # 8 es ligera; 83 y 8.1 no se confunden con ella, ni 83.7 con 83
+        self.assertIsNone(self.lanza("Fase: 8 · Paso: ligera", M["ligera"]))
+        self.assertIsNone(self.lanza("Fase: 8.1 · Paso: ligera", M["ligera"]))
+        self.assertIsNotNone(self.lanza("Fase: 83 · Paso: ligera", M["ligera"]))
+        self.assertIsNone(self.lanza("Fase: 83.7 · Paso: implementa", M["implementa"]))
+
+    def test_sin_peso_cuenta_como_pesada_y_lo_dice(self):
+        self.assertIsNone(self.lanza("Fase: 9 · Paso: implementa", M["implementa"]))
+        self.assertIn("peso valido", self.lanza("Fase: 9 · Paso: ligera", M["ligera"]))
+        self.assertIn("peso valido", self.lanza("Fase: 10 · Paso: ligera", M["ligera"]))  # «-» no es «—»
+
+    def test_lo_de_un_bloque_de_codigo_no_cuenta_y_la_fase_que_falta_tampoco(self):
+        self.assertIn("no encontre", self.lanza("Fase: 11 · Paso: ligera", M["ligera"]))
+        self.assertIsNone(self.lanza("Fase: 12 · Paso: implementa", M["implementa"]))
+
+    def test_un_id_repetido_niega(self):
+        with open(os.path.join(self.base, "specs/001-x/plan.md"), "a", encoding="utf-8") as f:
+            f.write("### 8.1 · Otra vez — pesada\n")
+        self.assertIn("2 veces", self.lanza("Fase: 8.1 · Paso: ligera", M["ligera"]))
+
+    def test_sin_plan_o_sin_spec_activo_niega(self):
+        os.remove(os.path.join(self.base, "specs/001-x/plan.md"))
+        self.assertIn("No pude revisar", self.lanza("Fase: 83 · Paso: implementa", M["implementa"]))
+        with open(os.path.join(self.base, "memory.md"), "w", encoding="utf-8") as f:
+            f.write("- Ningun spec activo.\n")
+        self.assertIn("Spec activo", self.lanza("Fase: 83 · Paso: implementa", M["implementa"]))
+        self.assertIsNone(self.lanza("Paso: cerrar", M["ligera"]))  # cerrar no lee el plan
+
+    def test_solo_sus_subagentes_con_o_sin_prefijo(self):
+        self.assertIsNone(self.lanza("Fase: 83 · Paso: implementa", M["implementa"], tipo="metodo:desarrollo"))
+        self.assertIsNone(self.lanza("/planear 001-x", tipo="planificacion"))
+        self.assertIsNotNone(self.lanza("haz la fase 83", M["implementa"], tipo="general-purpose"))
+        self.assertIsNotNone(self.lanza("haz la fase 83", M["implementa"], tipo=None))
+        self.assertIsNotNone(por_rol.decide("desarrollo", {"tool_name": "Agent", "cwd": self.base,
+                                                           "tool_input": {"subagent_type": "pruebas"}}))
+
+    def test_por_sendmessage_no_va_una_fase(self):
+        msg = lambda texto: {"tool_name": "SendMessage", "cwd": self.base, "tool_input": {"to": "a1", "message": texto}}
+        self.assertIsNotNone(por_rol.decide("direccion", msg("Fase: 83 · Paso: verifica")))
+        self.assertIsNone(por_rol.decide("direccion", msg("¿ya terminaste?")))
 
 
 if __name__ == "__main__":

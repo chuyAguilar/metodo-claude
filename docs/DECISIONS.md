@@ -11,6 +11,7 @@ Estados posibles: `propuesto` · `aceptado` · `superseded por ADR-MMM`
 - ADR-001 · Cómo se versiona el plugin · 2026-12-08 · aceptado
 - ADR-002 · El resumen para retomar vive en el plugin, no en las plantillas · 2026-12-21 · aceptado
 - ADR-003 · Los cambios llegan a los proyectos ya montados con una skill que trae su lista · 2026-12-21 · aceptado
+- ADR-004 · El modelo de cada fase sale de su peso en el plan · 2026-12-21 · aceptado
 
 ---
 
@@ -43,3 +44,35 @@ Estados posibles: `propuesto` · `aceptado` · `superseded por ADR-MMM`
 **Alternativas descartadas.** Notas de versión que el autor copia a mano: correcto, pero el trabajo es del autor en cada proyecto. `CAMBIOS.md` como archivo aparte del plugin: no se puede leer sin un permiso que en `-p` se niega. Hashes por archivo (idea de Ruflo): casi todos los archivos están tocados; la huella por cambio es más fina.
 
 **Consecuencias.** Cada mejora futura llega a los proyectos ya montados con `/metodo:actualizar-proyecto`, sin recopiar nada. La skill crece con cada versión (unos 10 KB con tres versiones). La calidad depende de la huella: tiene que ser un fragmento que solo exista con el cambio aplicado. Probado el 2026-12-21 en un clon de SegmentadorDicom: detectó 1.1.0-a · Número con título ya aplicado, adaptó las referencias a la regla renombrada, no encontró choques y, con `.claude/` negado, no dejó nada a medias. Falta probarla aplicando con las aprobaciones interactivas del autor.
+
+## ADR-004 · El modelo de cada fase sale de su peso en el plan · 2026-12-21 · aceptado
+
+**Contexto.** Todas las fases se implementaban con el modelo de `desarrollo`, el más fuerte, aunque buena parte de lo que gasta una fase no lo pide: la suite, el criterio, el reporte, `memory.md`. SegmentadorDicom resolvió esto en su ADR-043 · Fable solo para implementar las fases pesadas. Cada fase lleva en el plan su peso, «pesada» o «ligera». La pesada va en dos tiempos: «implementa» con el fuerte y «verifica» con uno barato. Una ligera va entera con uno intermedio. Lleva 124 notas `-implementa.md` y 57 fases con peso (29 pesadas, 28 ligeras), y solo una cambió de peso. El autor señaló cuatro puntos débiles: nadie mide si el peso acertó, nada obliga a elegir bien el modelo, «verifica» reconstruye el contexto de una nota sin forma fija, y el peso no se le muestra por separado. En la revisión salieron tres más: los nombres de modelos fijos, el costo de dos lanzamientos en una pesada chica, y «arreglo pequeño» sin definir.
+
+**Decisión.** El sistema pasa a las plantillas, para todos los proyectos:
+- **Los modelos.** Tres marcadores que se eligen al montar: `{{MODELO_DESARROLLO}}` (implementa), `{{MODELO_LIGERA}}` (ligera y respaldo) y `{{MODELO_VERIFICA}}`. Van como alias, que es lo único que acepta `model` al lanzar.
+- **El peso.** Va en el encabezado de cada fase de `plan.md` («— pesada|ligera»), con una línea de por qué y el criterio de `planear`. Sin peso, la fase cuenta como pesada. La dirección se lo enseña al autor en una tabla antes de que autorice.
+- **El contrato.** La primera línea de cada lanzamiento a `desarrollo` es fija: «Fase: n · Paso: implementa|verifica|ligera|respaldo|encargo» o «Paso: cerrar».
+- **El hook.** En la etapa 3, `por_rol.py` de la dirección lee esa línea, el peso de la fase en el `plan.md` del spec activo y el `model`, y niega lo que no cuadra:
+  - un lanzamiento sin `model`, o con uno que no es el del paso;
+  - un paso que no corresponde al peso de la fase;
+  - un encargo sobre una pesada sin marcar;
+  - `cerrar` o `encargo` con el modelo de implementa, si es distinto de los otros dos;
+  - un subagente fuera de su lista, o sin tipo;
+  - trabajo de una fase por `SendMessage`.
+- **La nota y «verifica».** La nota de «implementa» tiene secciones fijas, con el SHA base y lo que quedó sin comprobar. «Verifica» vuelve a medir el criterio, y solo arregla lo de una lista cerrada: typos, nombres, imports, formato, textos, una aserción o un fixture.
+- **La medición.** Cada reporte dice «Peso: planeado X · real Y», con una regla explícita para «real». Al cerrar la meta, la dirección cuenta cuántos pesos acertaron y cuántos respaldos hubo.
+
+**Alternativas descartadas.**
+- Solo la regla escrita, como en SegmentadorDicom: depende de que la dirección se acuerde.
+- El modelo barato por defecto en el frontmatter: un olvido daría peor código en una pesada.
+- Un registro automático por hook PostToolUse: los lanzamientos en segundo plano no traen `usage`.
+- Que el hook lea texto libre («continúa la fase n…»): una redacción descuidada degradaría una pesada.
+
+**Consecuencias.**
+- El fuerte gasta solo en el código difícil.
+- Un lanzamiento con el modelo equivocado se niega antes de correr. Verificado el 2026-12-21: en una sesión real de dirección, `sonnet` en «implementa» se negó y `fable` pasó.
+- El respaldo es una válvula blanda. El hook no puede saber si el fuerte se quedó sin cuota, y exigir la nota de «implementa» no sirve, porque se escribe al final. Por eso el respaldo consta en el reporte y se cuenta al cerrar.
+- No se sabe aún si dos tiempos ahorran en una pesada chica (B10 · No se sabe si partir una pesada chica en dos tiempos ahorra cuota).
+- Los hooks del frontmatter de un agente del proyecto corren solo si el autor aceptó la confianza de la carpeta, y una sesión `-p` no cuenta (documentación de Claude Code). En el uso normal, `claude --agent direccion` en una carpeta de confianza, sí corren. Para probarlos en `-p`, el agente se define con `--agents`.
+- Los proyectos ya montados lo reciben con `/metodo:actualizar-proyecto` (1.4.0-a a 1.4.0-h). Sus planes ya escritos no llevan peso, así que esas fases cuentan como pesadas hasta que el plan se ponga al día. Uno con reglas propias, como SegmentadorDicom, tendrá casi todo «ya está, con otras palabras». Su prueba del `matcher` exacto va a fallar con el cambio del hook, y lo decide el autor.

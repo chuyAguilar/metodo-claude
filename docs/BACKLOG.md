@@ -9,11 +9,11 @@
 - **Baja:** espera a tener datos, o solo se hace si llega a estorbar.
 
 Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué haría falta para cerrarla.
-Última actualización: 2026-12-21 (se añade B9).
+Última actualización: 2026-12-21 (se añaden B10 y B11).
 
 ## Índice de lo abierto
 
-*Alta: 0 · Media: 4 · Baja: 3.*
+*Alta: 0 · Media: 4 · Baja: 5.*
 
 - B2 · Falta el sandbox para probar el método · media
 - B3 · La coherencia entre SKILL.md y plantillas se revisa a mano · media
@@ -22,6 +22,8 @@ Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué har�
 - B4 · El README solo cubre Windows · baja
 - B8 · Un panorama de todos los proyectos a la vez · baja
 - B9 · Las plantillas nombran `/metodo:retomar` y en BigDaddy se llama `/retomar` · baja
+- B10 · No se sabe si partir una pesada chica en dos tiempos ahorra cuota · baja
+- B11 · El esfuerzo de razonamiento también podría salir del peso · baja
 
 ## Abiertos
 
@@ -77,6 +79,20 @@ Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué har�
 - Por qué queda: funciona igual, porque el comando lo escribe el autor y la excepción de la dirección se entiende; solo es un nombre que no cuadra. Afecta solo a BigDaddy; el equipo tiene el plugin instalado.
 - De dónde viene: el autor, al preparar la actualización de SegmentadorDicom, 2026-12-21.
 - Qué haría falta: elegir entre (a) que el texto diga «`/metodo:retomar` (o `/retomar` si la skill llega por symlink)», (b) que `iniciar-proyecto` y `actualizar-proyecto` escriban el nombre que exista en esa máquina (con prefijo si la skill se cargó como plugin), o (c) instalar el plugin también en BigDaddy y dejar los symlinks solo para editar. Si cambia el texto de una plantilla, lleva su entrada en §5 de `actualizar-proyecto/SKILL.md`.
+
+### B10 · No se sabe si partir una pesada chica en dos tiempos ahorra cuota · baja
+
+- Qué es: con ADR-004 · El modelo de cada fase sale de su peso en el plan, una fase pesada son dos lanzamientos, y cada uno vuelve a leer el arranque (`CLAUDE.md`, `memory.md`, el spec). En una pesada chica, esa lectura doble puede costar más de lo que ahorra el modelo barato de «verifica».
+- Por qué queda: la línea «Peso:» del reporte mide si el peso acertó, no la cuota. El resultado de `Agent` trae `usage` y `totalTokens` solo en primer plano, y la dirección lanza en segundo; un hook PostToolUse que lo anotara no tendría datos en esos lanzamientos.
+- De dónde viene: el punto débil 6 del análisis del sistema de SegmentadorDicom, 2026-12-21.
+- Qué haría falta: una medida de consumo por lanzamiento (el registro de sesiones de Claude Code o lanzamientos en primer plano en una meta de prueba) y, con datos, un umbral: por debajo de él, una pesada va entera con el fuerte.
+
+### B11 · El esfuerzo de razonamiento también podría salir del peso · baja
+
+- Qué es: `Agent` acepta `effort` por lanzamiento, además de `model` (documentación de Claude Code, verificado el 2026-12-21). Una ligera podría ir con menos esfuerzo y «verifica» con `medium`.
+- Por qué queda: primero hay que ver cómo funcionan los modelos por peso; cambiar dos cosas a la vez no deja saber cuál ayudó.
+- De dónde viene: la revisión del payload real de `Agent` para ADR-004, 2026-12-21.
+- Qué haría falta: datos de B10 y de las líneas «Peso:», una columna `effort` en la tabla de `direccion.md` y su comprobación en `por_rol.py`.
 
 ## Cerrados
 

@@ -26,7 +26,7 @@ Quién hace cada cosa está en el principio 2 de la constitución. Los pasos:
 2. **El plan.** La dirección lanza a `planificacion` con «/planear NNN-nombre». Escribe `plan.md`: archivos, funciones con firma, fases con su criterio, lo que irá al BACKLOG y las preguntas abiertas. Sin código.
 3. **Las respuestas.** Van en `clarify.md`: la pregunta, las opciones, la respuesta del autor y la fecha. Las escribe la dirección.
 4. **La autorización.** Cuando el autor autoriza el plan, la primera línea de `tasks.md` dice «Plan autorizado por el autor el AAAA-MM-DD». Sin esa línea no se implementa nada.
-5. **Las fases.** La dirección lanza a `desarrollo` con «/fase n»; implementa solo esa fase, marca la casilla con el número obtenido, deja el reporte en el disco y devuelve el resumen de seis líneas (§6).
+5. **Las fases.** La dirección lanza a `desarrollo` una fase por vez; implementa solo esa fase, marca la casilla con el número obtenido, deja el reporte en el disco y devuelve el resumen de seis líneas (§6). **El modelo sale del peso que el plan le dio a la fase:** una ligera va entera con `{{MODELO_LIGERA}}`; una pesada, en dos tiempos, «implementa» con `{{MODELO_DESARROLLO}}` y «verifica» con `{{MODELO_VERIFICA}}`. La primera línea de cada lanzamiento dice la fase y el paso («Fase: n · Paso: implementa»); `.claude/agents/direccion.md` trae la tabla.
 6. **El commit.** Uno por fase, y lo hace el autor con el título y el `git add` que propone el reporte. La fase siguiente empieza después de su commit.
 7. **Las pruebas.** Por fase si el spec lo pide, y si no al cerrar la meta, siempre sobre HEAD commiteado y con el árbol limpio: la dirección escribe `Claude outputs/pruebas/<fase>/encargo.md` y lanza a `pruebas`. Un fallo alto es una fase nueva que el autor autoriza; lo demás va al BACKLOG.
 8. **El cierre.** `cerrar-fase` pone al día el estado y los índices (§3).
@@ -69,6 +69,7 @@ Al final de cada fase, el reporte completo va a `Claude outputs/fases/<NNN>/<fas
 - qué criterio se verificó y con qué número;
 - la suite con su tiempo, y que lo que no debía cambiar no cambió;
 - qué quedó pendiente o dudoso, y qué se anotó en el BACKLOG;
+- el peso: «Peso: planeado X · real Y · por qué». Real es pesada si verifica paró, si apareció una causa raíz nueva o si cambió lógica que el plan no preveía; si no, según el criterio de `planear`. Como dato, `git --no-optional-locks diff --shortstat HEAD -- . ':!*.md'`. Si corrió como respaldo, dilo;
 - las sugerencias fuera de alcance;
 - el título del commit (en {{IDIOMA}}, en imperativo, corto y sin coautor) y el `git add` exacto.
 

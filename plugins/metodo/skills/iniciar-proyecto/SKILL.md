@@ -26,7 +26,7 @@ Todo lo que necesitas está en esta skill: las plantillas viven en `plantillas/`
    - ¿Hay datos privados o carpetas que ningún agente debe leer ni subir a git? ¿Cuáles? (Puede no haber.)
    - ¿En qué idioma van los documentos y los commits? (Por defecto: español para personas, inglés para identificadores.)
    - ¿Qué comprobación dice «no cambió lo que ya funcionaba»? (Una prueba de regresión, comparar una salida de referencia, un snapshot… si no hay, «la suite en verde».)
-   - ¿Qué modelo quiere para cada agente? (Referencia: dirección `opus`, planificación `opus`, desarrollo el más fuerte disponible, pruebas `sonnet`.)
+   - ¿Qué modelo quiere para cada agente? (Referencia: dirección `opus`, planificación `opus`, desarrollo el más fuerte disponible, pruebas `sonnet`.) Para desarrollo son tres, porque el modelo sale del peso de cada fase (`CLAUDE.md` §2): el fuerte implementa las pesadas, uno intermedio hace las ligeras y el respaldo, y uno barato las verifica (referencia `fable`, `opus`, `sonnet`). Los tres como alias (`fable`, `opus`, `sonnet`, `haiku`): es lo único que acepta `model` al lanzar un agente.
    - ¿Hay Python en el equipo para los hooks? (`.venv\Scripts\python.exe` del proyecto, `python` del sistema, o ninguno: entonces la etapa 3 queda solo con `permissions.deny`.)
 3. Con las respuestas, arma la tabla de marcadores (abajo) y enséñasela al autor junto con la propuesta de la etapa 1: qué archivos crearás y qué dirá cada uno en una línea. Espera «autorizado».
 
@@ -45,7 +45,8 @@ Las plantillas llevan `{{MARCADOR}}`. Rellénalos todos al copiar; al terminar c
 | `{{COMPROBACION_NO_CAMBIO}}` | La comprobación de «no cambió» | `la suite en verde y el snapshot igual` |
 | `{{PYTHON}}` | Intérprete de los hooks | `$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe` o `python` |
 | `{{SISTEMA}}`, `{{LENGUAJE_Y_VERSION}}`, `{{INSTALAR}}`, `{{CORRER}}` | El entorno, para `CLAUDE.md` §5 | `Windows 11 con Git Bash`, `Python 3.12 en .venv`… |
-| `{{MODELO_DIRECCION}}`, `{{MODELO_PLANIFICACION}}`, `{{MODELO_DESARROLLO}}`, `{{MODELO_PRUEBAS}}` | Modelo de cada agente | `opus`, `sonnet` |
+| `{{MODELO_DIRECCION}}`, `{{MODELO_PLANIFICACION}}`, `{{MODELO_DESARROLLO}}`, `{{MODELO_PRUEBAS}}` | Modelo de cada agente; el de desarrollo es el que implementa las fases pesadas | `opus`, `sonnet` |
+| `{{MODELO_LIGERA}}`, `{{MODELO_VERIFICA}}` | Los otros dos de desarrollo: el de las fases ligeras y el respaldo, y el que verifica las pesadas | `opus`, `sonnet` |
 | `{{PRINCIPIO_DEL_DOMINIO}}` | Uno o más principios propios (constitución, del 7 en adelante) | — |
 
 Si no hay carpeta privada: quita sus líneas (`permissions.deny` de `Read`/`Edit`, la del `.gitignore`, el principio 1 de la constitución se reduce a «lo privado no aparece en logs…») y deja `CARPETAS_PRIVADAS = []` en el hook.
@@ -87,7 +88,7 @@ Regla para los subagentes: no preguntan. Si algo los para, devuelven una sola l�
 Solo si hay Python (Paso 0). Si no, explica que las barreras quedan en `permissions.deny` y pasa al final.
 
 1. Copia `plantillas/hooks/{sin_privados.py,por_rol.py,test_hooks.py}` a `.claude/hooks/`.
-2. Ajusta el bloque **CONFIGURACION** de arriba de cada hook: `CARPETAS_PRIVADAS` en `sin_privados.py`; `CODIGO`, `MANIFIESTOS` (`pyproject.toml`, `package.json`…) y `SUITE` (patrones que reconocen el comando de la suite) en `por_rol.py`. Si cambias las carpetas, ajusta los casos de `test_hooks.py` que las nombran.
+2. Ajusta el bloque **CONFIGURACION** de arriba de cada hook: `CARPETAS_PRIVADAS` en `sin_privados.py`; `CODIGO`, `MANIFIESTOS` (`pyproject.toml`, `package.json`…) y `SUITE` (patrones que reconocen el comando de la suite) en `por_rol.py`. En `por_rol.py`, `MODELOS` lleva los tres marcadores de desarrollo; si el proyecto tiene más agentes, súmalos al `lanza` de la dirección. Si cambias las carpetas, ajusta los casos de `test_hooks.py` que las nombran.
 3. Corre las pruebas: `timeout 120 {{PYTHON}} -m unittest discover -s .claude/hooks -p "test_*.py" -v`. Tienen que pasar todas antes de registrar nada.
 4. Registra el hook global: el bloque `hooks` de `plantillas/settings.json` en `.claude/settings.json`.
 5. Registra el hook de rol: el bloque `hooks:` de la plantilla de cada agente en su frontmatter.

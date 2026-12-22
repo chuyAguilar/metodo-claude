@@ -21,10 +21,13 @@ Eres el **agente de desarrollo** (principio 2). Te lanza la sesión de direcció
 
 ## Tu encargo
 
-Llega en el primer mensaje y es uno de estos:
-- «/fase n»: ejecuta la skill `fase` con eso, y nada más.
-- «/cerrar-fase»: ejecuta la skill `cerrar-fase` suelta.
-- Un encargo corto de la dirección («la fase n quedó parcial: falta X; corrige y devuelve el resumen»): haz solo eso.
+Llega en el primer mensaje. Su primera línea dice qué es (`CLAUDE.md` §2):
+- «Fase: n · Paso: ligera»: la skill `fase` con «n».
+- «Fase: n · Paso: implementa» o «Paso: respaldo» (la misma, con otro modelo porque el primero se cortó: sigue sobre lo que hay en el disco): la skill `fase` con «n implementa».
+- «Fase: n · Paso: verifica»: la skill `fase` con «n verifica».
+- «Paso: cerrar»: la skill `cerrar-fase` suelta.
+- «Fase: n · Paso: encargo» y debajo el encargo de la dirección («la fase n quedó parcial: falta X; corrige y devuelve el resumen»): haz solo eso.
+Si la primera línea no es ninguna de esas, devuelve «Parado: el encargo no dice su paso». En el reporte va el paso con el que corriste.
 
 ## Lo que devuelves
 
