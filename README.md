@@ -104,6 +104,14 @@ Claude te hará preguntas y te propondrá cada etapa. Respondes **«autorizado»
 claude --agent direccion
 ```
 
+Si vuelves al proyecto y no recuerdas dónde ibas, dentro de Claude Code:
+
+```text
+/metodo:retomar
+```
+
+Te dice qué está pasando, qué sigue y qué espera de ti. Solo lee: no cambia nada.
+
 ## 9. Cuando haya cambios del método
 
 Te avisarán con el número de la versión nueva (por ejemplo, «ya está la 1.1.0»). En PowerShell, uno a la vez:

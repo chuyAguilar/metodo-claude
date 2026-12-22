@@ -16,7 +16,7 @@ Lo escribe el agente de planificación con `/planear`, sin código. Lo que el au
 
 ## Fases
 
-*Una por fase: qué entrega, su criterio de cierre medible y cómo se mide. Es lo que pasa a `tasks.md`.*
+*Una por fase, con su número y su nombre descriptivo («Fase 2 · La bisagra y los ejes»; `CLAUDE.md` §4, «Los nombres»): qué entrega, su criterio de cierre medible y cómo se mide. Es lo que pasa a `tasks.md`.*
 
 ## Lo que va al BACKLOG
 

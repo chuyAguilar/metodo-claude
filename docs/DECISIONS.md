@@ -9,6 +9,7 @@ Estados posibles: `propuesto` · `aceptado` · `superseded por ADR-MMM`
 **Índice** (un ADR por línea; quien añade un ADR o cambia un estado actualiza esta lista):
 
 - ADR-001 · Cómo se versiona el plugin · 2026-12-08 · aceptado
+- ADR-002 · El resumen para retomar vive en el plugin, no en las plantillas · 2026-12-21 · aceptado
 
 ---
 
@@ -21,3 +22,13 @@ Estados posibles: `propuesto` · `aceptado` · `superseded por ADR-MMM`
 **Alternativa descartada.** Omitir `version` (versión = SHA): no se olvida nunca, pero cada commit subido llegaría al equipo en su siguiente actualización, incluidos los intermedios, y la versión que ve el equipo es un hash ilegible.
 
 **Consecuencias.** El autor controla qué recibe el equipo y puede juntar varios commits en una versión; las versiones se pueden nombrar en un aviso («ya está la 1.1.0»). El riesgo de olvidar la subida sigue: lo cubren `CLAUDE.md` §3 paso 5 (Claude avisa de cambios sin entregar) y, cuando exista, el script de B3 · La coherencia entre SKILL.md y plantillas se revisa a mano. El README §9 actualiza con `claude plugin marketplace update metodo-claude` seguido de `claude plugin update metodo@metodo-claude`, porque refrescar el marketplace solo no reemplaza el plugin instalado.
+
+## ADR-002 · El resumen para retomar vive en el plugin, no en las plantillas · 2026-12-21 · aceptado
+
+**Contexto.** El autor salta entre proyectos y, al volver a uno, no recuerda qué estaba pasando ni qué seguía. El estado ya está escrito (`memory.md`, el spec activo, el BACKLOG, git), pero hay que leer cuatro fuentes y cruzarlas. Las plantillas se copian una vez a cada proyecto y no reciben mejoras (B5 · Las reglas nuevas no llegan a los proyectos ya montados). La dirección no tiene la herramienta `Skill`; se verificó el 2026-12-21 que una skill que el autor escribe como `/nombre` corre igual en una sesión `--agent` sin `Skill` (`claude -p --agent`, agente con solo `Read, Glob, Grep`).
+
+**Decisión.** Una skill del plugin, `plugins/metodo/skills/retomar/` (`/metodo:retomar`), de solo lectura, que resume el proyecto actual en unas 15 líneas: ahora, lo último, lo que sigue, lo que espera del autor y lo que no cuadra entre las fuentes. No se copia a los proyectos. Sirve también en proyectos sin el método, con git y el README. Es la única skill que la dirección corre, y solo cuando el autor la escribe.
+
+**Alternativas descartadas.** Un script sin IA: instantáneo y gratis, pero solo copia secciones fijas y no detecta que `memory.md` quedó atrás de git. Una plantilla por proyecto: cada mejora habría que copiarla a mano (B5). El panorama de todos los proyectos a la vez queda en B8 · Un panorama de todos los proyectos a la vez.
+
+**Consecuencias.** Gasta tokens en cada uso. Se actualiza con la versión del plugin, sin tocar los proyectos. Su utilidad depende de que `memory.md` y `tasks.md` estén al día; cuando no lo están, lo dice en «Ojo» en lugar de ocultarlo (probado en SegmentadorDicom el 2026-12-21: detectó que `memory.md` daba la fase 82.9 sin commit cuando ya estaba en git).

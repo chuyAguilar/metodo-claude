@@ -80,7 +80,7 @@ Si la suite tarda poco (menos de 2 min), quita el bloque `env` de `settings.json
 
 Y en `.claude/settings.json`, añade a `permissions.allow` los `Skill(planear)`, `Skill(fase)`, `Skill(cerrar-fase)` y `Agent(planificacion)`, `Agent(desarrollo)`, `Agent(pruebas)`.
 
-Regla para los subagentes: no preguntan. Si algo los para, devuelven una sola línea, «Parado: por qué». A partir de aquí el autor trabaja con `claude --agent direccion`.
+Regla para los subagentes: no preguntan. Si algo los para, devuelven una sola línea, «Parado: por qué». A partir de aquí el autor trabaja con `claude --agent direccion`, y al volver al proyecto escribe `/metodo:retomar` para ver dónde se quedó.
 
 ### Etapa 3 · Las barreras (cuando haga falta)
 

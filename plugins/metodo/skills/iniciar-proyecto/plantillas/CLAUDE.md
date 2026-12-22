@@ -51,7 +51,7 @@ En el mismo cambio que la fase, antes de que el autor haga el commit:
 - **Alcance.** Lo que convendría hacer y no se pidió va al BACKLOG o a las sugerencias del reporte, no al código.
 - **Las negaciones.** Un hook o un permiso que niega no se rodea: se dice en el reporte.
 - **Sin memoria privada.** Lo que haya que recordar va a `memory.md` o a `docs/`, nunca a la memoria privada de Claude Code.
-- **Los nombres.** Cada meta, fase y entrada del BACKLOG va con su nombre descriptivo («B12 · El login no recuerda la sesión»), nunca un número solo.
+- **Los nombres.** Cada meta, fase y entrada del BACKLOG va con su nombre descriptivo («B12 · El login no recuerda la sesión»), nunca un número solo. El nombre de una fase lo pone el plan y dice en pocas palabras qué entrega («Fase 2 · La bisagra y los ejes»); no vale repetir el número, «nombre», «parte 2», «ajustes» ni «pendientes». `/fase` no corre una fase sin nombre.
 
 ## 5. Entorno
 
@@ -72,4 +72,4 @@ Al final de cada fase, el reporte completo va a `Claude outputs/fases/<NNN>/<fas
 - las sugerencias fuera de alcance;
 - el título del commit (en {{IDIOMA}}, en imperativo, corto y sin coautor) y el `git add` exacto.
 
-Lo que `desarrollo` devuelve a la dirección es un resumen de seis líneas como mucho: «Fase N.N: hecha» (o «parcial: qué falta»); el criterio clave con su número; la suite (cuántas, cuánto) y la comprobación de «no cambió»; lo que fue al BACKLOG, si hay; el título del commit y el `git add`; «Reporte: `Claude outputs/fases/<NNN>/<fase>.md`».
+Lo que `desarrollo` devuelve a la dirección es un resumen de seis líneas como mucho: «Fase N.N · nombre: hecha» (o «parcial: qué falta»); el criterio clave con su número; la suite (cuántas, cuánto) y la comprobación de «no cambió»; lo que fue al BACKLOG, si hay; el título del commit y el `git add`; «Reporte: `Claude outputs/fases/<NNN>/<fase>.md`».

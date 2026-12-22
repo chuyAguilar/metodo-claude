@@ -9,11 +9,11 @@
 - **Baja:** espera a tener datos, o solo se hace si llega a estorbar.
 
 Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué haría falta para cerrarla.
-Última actualización: 2026-12-11 (se añaden B6 y B7; B3 y B5 reciben cómo cerrarlas, de la revisión de herramientas de agentes).
+Última actualización: 2026-12-21 (se añade B8, del comando para retomar).
 
 ## Índice de lo abierto
 
-*Alta: 0 · Media: 5 · Baja: 1.*
+*Alta: 0 · Media: 5 · Baja: 2.*
 
 - B2 · Falta el sandbox para probar el método · media
 - B3 · La coherencia entre SKILL.md y plantillas se revisa a mano · media
@@ -21,6 +21,7 @@ Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué har�
 - B6 · La plantilla del spec cita el principio 7 para lo medible, y es el 4 · media
 - B7 · Ideas de otros sistemas de agentes que valdría llevar a las plantillas · media
 - B4 · El README solo cubre Windows · baja
+- B8 · Un panorama de todos los proyectos a la vez · baja
 
 ## Abiertos
 
@@ -69,6 +70,13 @@ Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué har�
 - Por qué queda: el equipo que instala desde el README usa Windows.
 - De dónde viene: revisión del repo, 2026-12-08.
 - Qué haría falta: una sección corta para Linux/macOS, solo si alguien del equipo la necesita.
+
+### B8 · Un panorama de todos los proyectos a la vez · baja
+
+- Qué es: una vista de una línea por proyecto en `~/Dev` (meta, fase y qué sigue), para elegir en cuál trabajar sin abrir cada uno.
+- Por qué queda: el autor eligió el 2026-12-21 que `/metodo:retomar` cubra solo el proyecto actual (ADR-002 · El resumen para retomar vive en el plugin, no en las plantillas).
+- De dónde viene: el autor, al pedir el comando para retomar, 2026-12-21.
+- Qué haría falta: un argumento «todos» en `retomar`, o un script sin IA que lea la sección «Dónde estamos» de cada `memory.md`. Solo si el resumen por proyecto no basta.
 
 ## Cerrados
 
