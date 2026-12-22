@@ -126,6 +126,14 @@ claude plugin update metodo@metodo-claude
 
 El primero trae la lista nueva; el segundo instala la versión nueva. Si dice «already at the latest version», ya la tenías. Cierra y vuelve a abrir Claude Code.
 
+Eso actualiza el plugin, pero **no los proyectos que ya montaste**: sus `CLAUDE.md`, agentes y skills son copias. En cada uno, con el árbol limpio (todo commiteado), abre `claude` (sesión normal, no `--agent direccion`) y escribe:
+
+```text
+/metodo:actualizar-proyecto
+```
+
+Te muestra qué le falta al proyecto y el cambio exacto en cada archivo, sin pisar lo que el proyecto ajustó. Aplica solo lo que autorices; Claude Code te pedirá permiso para escribir en `.claude/`. Al final, el commit lo haces tú.
+
 ## Si algo falla
 
 ```powershell

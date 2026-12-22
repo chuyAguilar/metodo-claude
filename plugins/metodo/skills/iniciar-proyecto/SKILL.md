@@ -111,9 +111,11 @@ Más adelante, si hacen falta: un agente `requisitos` (convierte una petición e
 | `docs/PRUEBAS.md` | Lo que se probó |
 | `docs/history/` | Lo hecho, copia literal, no se edita |
 | `specs/NNN-nombre/` | Una meta: `spec.md`, `plan.md`, `clarify.md`, `tasks.md` |
+| `.claude/metodo.json` | De qué versión del método salió el proyecto y hasta qué etapa |
 
 ## Al terminar cada etapa
 
+- Escribe `.claude/metodo.json`: `{"plantillas": "<X.Y.Z>", "etapa": <la que acabas de montar>, "actualizado": "<AAAA-MM-DD>"}`. `plantillas` es el primer encabezado `### X.Y.Z` de §5 en `../actualizar-proyecto/SKILL.md` (junto a esta carpeta): la versión de las plantillas que acabas de copiar. Con él, `/metodo:actualizar-proyecto` sabe qué le falta al proyecto cuando el método cambie; va en el `git add` de la etapa.
 - Comprueba que no quedó ningún `{{` en lo creado.
 - Lista los archivos creados y su tamaño en bytes.
 - Propón el título del commit (en el idioma del proyecto, en imperativo, corto, sin coautor) y el `git add` exacto.

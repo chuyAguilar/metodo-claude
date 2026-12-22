@@ -9,15 +9,14 @@
 - **Baja:** espera a tener datos, o solo se hace si llega a estorbar.
 
 Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué haría falta para cerrarla.
-Última actualización: 2026-12-21 (se añade B8, del comando para retomar).
+Última actualización: 2026-12-21 (se cierra B5; B3 suma la comprobación de huellas).
 
 ## Índice de lo abierto
 
-*Alta: 0 · Media: 5 · Baja: 2.*
+*Alta: 0 · Media: 4 · Baja: 2.*
 
 - B2 · Falta el sandbox para probar el método · media
 - B3 · La coherencia entre SKILL.md y plantillas se revisa a mano · media
-- B5 · Las reglas nuevas no llegan a los proyectos ya montados · media
 - B6 · La plantilla del spec cita el principio 7 para lo medible, y es el 4 · media
 - B7 · Ideas de otros sistemas de agentes que valdría llevar a las plantillas · media
 - B4 · El README solo cubre Windows · baja
@@ -37,21 +36,14 @@ Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué har�
 - Qué es: las comprobaciones de `CLAUDE.md` §4 (marcadores en las dos direcciones, líneas de menos de 2 000 caracteres, que las tablas de etapas nombren cada archivo de `plantillas/`) se hacen hoy con `grep` y `awk` sueltos.
 - Por qué queda: hoy cuadran (verificado 2026-12-08: 18 marcadores, todos en la tabla; ninguna línea larga). Con pocos cambios, basta a mano.
 - De dónde viene: montaje de este registro, 2026-12-08.
-- Qué haría falta: un script `scripts/revisar.py` (solo biblioteca estándar) que haga las tres comprobaciones y salga con código distinto de 0 si falla alguna. Modelo a seguir: los validadores de `addyosmani/agent-skills` (`scripts/validate-*.js`: versión en los manifiestos, referencias rotas, formato de skills). Sumarle dos comprobaciones: que `version` viva solo en `plugin.json` (ADR-001 · Cómo se versiona el plugin) y que cada «principio N» citado en `plantillas/` exista en la constitución, que habría detectado B6. Su nivel de evals (cada skill con `claude -p` en un repo desechable) es la forma automática de B2 · Falta el sandbox para probar el método, a pedido porque gasta tokens. Revisión del 2026-12-11.
-
-### B5 · Las reglas nuevas no llegan a los proyectos ya montados · media
-
-- Qué es: `iniciar-proyecto` copia las plantillas una sola vez. Al subir de versión, un proyecto ya montado conserva sus copias viejas (`CLAUDE.md`, agentes, skills, hooks). Ejemplo: la regla «Número con título» de la 1.1.0 no llega a ningún proyecto montado con la 1.0.0.
-- Por qué queda: hoy se resuelve a mano (copiar el párrafo), y con una sola regla nueva basta.
-- De dónde viene: el autor, al revisar qué entregó la 1.1.0, 2026-12-08.
-- Qué haría falta: decidir con un ADR entre (a) notas de versión que digan qué copiar a mano, (b) una etapa o skill «actualizar-proyecto» que compare las copias del proyecto con las plantillas y proponga los cambios sin pisar lo propio, o (c) que el proyecto guarde de qué versión salió para saber qué le falta. Probarlo en el sandbox (B2 · Falta el sandbox para probar el método). Para (c), una forma concreta (idea del registro de instalación de Ruflo): al terminar cada etapa, `iniciar-proyecto` escribe `.claude/metodo.json` con la versión del plugin y el sha256 de cada archivo copiado ya con los marcadores llenos. Una «actualizar-proyecto» compara: si el hash no cambió, el proyecto no tocó ese archivo y se puede reemplazar; si cambió, propone un diff. Ya tiene efecto (verificado 2026-12-11): «Número con título» está en SegmentadorDicom, pero falta en NavegaciónFemto y PoyectoNavegacion.
+- Qué haría falta: un script `scripts/revisar.py` (solo biblioteca estándar) que haga las tres comprobaciones y salga con código distinto de 0 si falla alguna. Modelo a seguir: los validadores de `addyosmani/agent-skills` (`scripts/validate-*.js`: versión en los manifiestos, referencias rotas, formato de skills). Sumarle tres comprobaciones: que cada huella de §5 de `actualizar-proyecto/SKILL.md` esté en su plantilla (el script suelto del 2026-12-21 ya lo hace y sirve de base), que `version` viva solo en `plugin.json` (ADR-001 · Cómo se versiona el plugin) y que cada «principio N» citado en `plantillas/` exista en la constitución, que habría detectado B6. Su nivel de evals (cada skill con `claude -p` en un repo desechable) es la forma automática de B2 · Falta el sandbox para probar el método, a pedido porque gasta tokens. Revisión del 2026-12-11.
 
 ### B6 · La plantilla del spec cita el principio 7 para lo medible, y es el 4 · media
 
 - Qué es: `plantillas/spec/spec.md:15` dice «medible (principio 7)», pero «Medir antes de decidir» es el principio 4 (`plantillas/docs/constitution.md:31`). Cada proyecto que monta el método copia la cita equivocada.
 - Por qué queda: se encontró en una revisión de solo lectura; el cambio necesita el flujo de §3, con versión de parche.
 - De dónde viene: revisión de herramientas de agentes frente al método, 2026-12-11.
-- Qué haría falta: corregir el número en la plantilla, buscar otras citas de «principio N» en `plantillas/` y `SKILL.md`, y revisar si los proyectos ya montados copiaron la cita (va con B5 · Las reglas nuevas no llegan a los proyectos ya montados).
+- Qué haría falta: corregir el número en la plantilla, buscar otras citas de «principio N» en `plantillas/` y `SKILL.md`, y revisar si los proyectos ya montados copiaron la cita (con una entrada en §5 de `actualizar-proyecto/SKILL.md`, para que llegue a ellos).
 
 ### B7 · Ideas de otros sistemas de agentes que valdría llevar a las plantillas · media
 
@@ -81,5 +73,7 @@ Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué har�
 ## Cerrados
 
 *Cada una con su fecha y qué la cerró.*
+
+- B5 · Las reglas nuevas no llegan a los proyectos ya montados · media · cerrada 2026-12-21: ADR-003 · Los cambios llegan a los proyectos ya montados con una skill que trae su lista; `/metodo:actualizar-proyecto` en la 1.3.0, probada en un clon de SegmentadorDicom (sin escribir y con `.claude/` negado). NavegaciónFemto y PoyectoNavegacion siguen sin «Número con título» hasta que se corra ahí.
 
 - B1 · La versión no sube con los cambios · alta · cerrada 2026-12-08: verificado en la documentación de Claude Code que sin subir `version` el equipo no recibe cambios; ADR-001 · Cómo se versiona el plugin; `version` solo en `plugin.json`, ahora `1.1.0`; README §9 corregido.

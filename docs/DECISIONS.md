@@ -10,6 +10,7 @@ Estados posibles: `propuesto` · `aceptado` · `superseded por ADR-MMM`
 
 - ADR-001 · Cómo se versiona el plugin · 2026-12-08 · aceptado
 - ADR-002 · El resumen para retomar vive en el plugin, no en las plantillas · 2026-12-21 · aceptado
+- ADR-003 · Los cambios llegan a los proyectos ya montados con una skill que trae su lista · 2026-12-21 · aceptado
 
 ---
 
@@ -32,3 +33,13 @@ Estados posibles: `propuesto` · `aceptado` · `superseded por ADR-MMM`
 **Alternativas descartadas.** Un script sin IA: instantáneo y gratis, pero solo copia secciones fijas y no detecta que `memory.md` quedó atrás de git. Una plantilla por proyecto: cada mejora habría que copiarla a mano (B5). El panorama de todos los proyectos a la vez queda en B8 · Un panorama de todos los proyectos a la vez.
 
 **Consecuencias.** Gasta tokens en cada uso. Se actualiza con la versión del plugin, sin tocar los proyectos. Su utilidad depende de que `memory.md` y `tasks.md` estén al día; cuando no lo están, lo dice en «Ojo» en lugar de ocultarlo (probado en SegmentadorDicom el 2026-12-21: detectó que `memory.md` daba la fase 82.9 sin commit cuando ya estaba en git).
+
+## ADR-003 · Los cambios llegan a los proyectos ya montados con una skill que trae su lista · 2026-12-21 · aceptado
+
+**Contexto.** `iniciar-proyecto` copia las plantillas una vez; desde entonces son del proyecto, con sus marcadores llenos y reglas propias (SegmentadorDicom renombró «Los nombres» como «Al hablar con el autor»). Las reglas nuevas no llegaban (B5 · Las reglas nuevas no llegan a los proyectos ya montados). Recopiar las plantillas pisaría lo propio, y comparar hashes solo sirve para archivos que nadie tocó. Se verificó el 2026-12-21 que Claude Code no deja a una skill leer fuera de las carpetas de trabajo de la sesión, ni siquiera de su propia carpeta, ni con `Read` ni con la inyección `!`: solo su propio texto le llega siempre.
+
+**Decisión.** Una skill del plugin, `/metodo:actualizar-proyecto` (`disable-model-invocation: true`), que lleva dentro, en su §5, la lista de cambios de plantillas versión por versión: archivo y etapa, dónde, texto exacto y huella. Recorre todos los cambios y decide por huella y por sentido (ya está, ya está con otras palabras, falta, choca, no aplica), propone cada diff adaptado al proyecto, aplica solo lo autorizado empezando por `.claude/`, deshace lo suyo si una escritura sale negada, y escribe `.claude/metodo.json` (`plantillas`, `etapa`, `actualizado`). `iniciar-proyecto` escribe ese mismo archivo al montar. Quien cambie una plantilla escribe su entrada en el mismo commit (`CLAUDE.md` §3).
+
+**Alternativas descartadas.** Notas de versión que el autor copia a mano: correcto, pero el trabajo es del autor en cada proyecto. `CAMBIOS.md` como archivo aparte del plugin: no se puede leer sin un permiso que en `-p` se niega. Hashes por archivo (idea de Ruflo): casi todos los archivos están tocados; la huella por cambio es más fina.
+
+**Consecuencias.** Cada mejora futura llega a los proyectos ya montados con `/metodo:actualizar-proyecto`, sin recopiar nada. La skill crece con cada versión (unos 10 KB con tres versiones). La calidad depende de la huella: tiene que ser un fragmento que solo exista con el cambio aplicado. Probado el 2026-12-21 en un clon de SegmentadorDicom: detectó 1.1.0-a · Número con título ya aplicado, adaptó las referencias a la regla renombrada, no encontró choques y, con `.claude/` negado, no dejó nada a medias. Falta probarla aplicando con las aprobaciones interactivas del autor.

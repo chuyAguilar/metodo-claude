@@ -5,7 +5,10 @@ allowed-tools:
   - Read
   - Glob
   - Grep
-  - Bash(git --no-optional-locks *)
+  - Bash(git --no-optional-locks status *)
+  - Bash(git --no-optional-locks log *)
+  - Bash(git --no-optional-locks diff *)
+  - Bash(git --no-optional-locks stash list *)
 ---
 
 # Retomar el contexto del proyecto

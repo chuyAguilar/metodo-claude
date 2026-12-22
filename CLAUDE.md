@@ -15,6 +15,7 @@ Este repo **es** el método: el plugin `metodo` con la skill `iniciar-proyecto` 
 | `plugins/metodo/skills/iniciar-proyecto/SKILL.md` | El procedimiento: paso 0, marcadores, etapas 1-3 |
 | `plugins/metodo/skills/iniciar-proyecto/plantillas/` | Lo que se copia a cada proyecto. Es la fuente: se edita aquí, nunca en un proyecto que ya lo usa |
 | `plugins/metodo/skills/retomar/SKILL.md` | La skill `/metodo:retomar`: no se copia, la usa cada proyecto desde el plugin (ADR-002 · El resumen para retomar vive en el plugin, no en las plantillas) |
+| `plugins/metodo/skills/actualizar-proyecto/SKILL.md` | La skill `/metodo:actualizar-proyecto`. Su §5 es **la lista de cambios de plantillas, versión por versión**: lleva a los proyectos ya montados lo que cambió (ADR-003 · Los cambios llegan a los proyectos ya montados con una skill que trae su lista) |
 | `plugins/metodo/.claude-plugin/plugin.json` y `.claude-plugin/marketplace.json` | Manifiestos; solo `plugin.json` lleva `version` |
 | `README.md` | Guía de instalación para el equipo (Windows) |
 | `CLAUDE.md`, `docs/` | El registro de cómo evoluciona el método. No se distribuyen: el plugin solo lleva `plugins/metodo/` |
@@ -25,7 +26,7 @@ Este repo **es** el método: el plugin `metodo` con la skill `iniciar-proyecto` 
 
 1. **Anotar.** Si el cambio no se hace ahora, va a `docs/BACKLOG.md` en ese momento. Si se hace ahora y es una decisión de diseño del método (una regla nueva, quitar un paso, cambiar un papel), se propone como ADR.
 2. **Proponer.** Qué archivos cambian y qué dirá cada uno, en una línea. El autor dice «autorizado».
-3. **Editar** la plantilla y, en el mismo cambio, todo lo que la nombra (§5).
+3. **Editar** la plantilla y, en el mismo cambio, todo lo que la nombra (§5). **Si cambia una plantilla, en el mismo commit va su entrada en §5 de `actualizar-proyecto/SKILL.md`**, bajo la versión que se va a entregar: archivo del proyecto y etapa, dónde, el texto exacto y una huella que aparezca en la plantilla. Sin esa entrada, el cambio no llega a ningún proyecto ya montado.
 4. **Verificar** (§4).
 5. **Versionar** (ADR-001 · Cómo se versiona el plugin). El equipo solo recibe un cambio cuando sube `version`, y vive **solo** en `plugins/metodo/.claude-plugin/plugin.json`: la entrada de `marketplace.json` no la lleva. Se sube cuando el autor decide entregar al equipo, no en cada commit; varios commits pueden ir en una versión. Semver: parche para redacción, menor para una regla o plantilla nueva, mayor si un proyecto ya montado tiene que migrar. Al cerrar una tarea que tocó `plugins/metodo/` sin subir la versión, Claude lo dice: «hay cambios sin entregar desde la X.Y.Z».
 6. **Commit y push.** Claude hace el commit y el `git push` a `main` al terminar cada cambio verificado, sin pedir autorización: el autor la dio de forma permanente el 2026-12-21. Título en español, imperativo y corto, con la línea `Co-Authored-By` del modelo de la sesión; `git add` solo con lo del cambio. En el reporte dice el commit y lo que se subió. Nunca `--force`, `--amend` sobre lo ya subido ni reescribir el historial. (Distinto de las plantillas, donde el autor hace los commits sin coautor: §5.)
@@ -41,6 +42,8 @@ timeout 60 claude plugin validate .
 
 - Que cada `{{MARCADOR}}` usado en `plantillas/` esté en la tabla de marcadores de `SKILL.md`, y al revés.
 - Que ninguna línea de `plantillas/` ni de `SKILL.md` pase de 2 000 caracteres.
+- Que cada huella de §5 de `actualizar-proyecto/SKILL.md` esté en su plantilla (hoy, con un script suelto; va a B3 · La coherencia entre SKILL.md y plantillas se revisa a mano).
+- Si el cambio toca `actualizar-proyecto`, probarla sobre un clon desechable de un proyecto montado (`git clone --depth 1`, sin remoto, con un `.venv` para sus hooks), primero sin escritura.
 - **Sandbox** (`~/Dev/metodo-sandbox`, desechable): si el cambio altera lo que se genera en un proyecto, se corre ahí `iniciar-proyecto` (o la etapa afectada) y se revisa lo generado. El sandbox no se commitea a este repo.
 
 ## 5. Reglas
