@@ -132,7 +132,7 @@ direccion escribe spec.md --> Agent(planificacion) «/planear NNN»
 `/metodo:retomar` es de solo lectura; sus herramientas están limitadas a Read, Glob, Grep y git de lectura (`plugins/metodo/skills/retomar/SKILL.md:4-11`).
 
 - **Qué lee:** `memory.md`, el spec activo, el índice del BACKLOG, git y el último reporte (`:25-31`).
-- **Qué responde:** unas 15 líneas con «Ahora / Lo último / Sigue / Espera de ti / Ojo» (`:52-63`).
+- **Qué responde:** una línea del tiempo (2-3 cosas hechas, la que está en curso y 1-3 que siguen, `:52-60`) y debajo «Comando / Espera de ti / Ojo» (`:62-82`).
 - **Sin el método:** también sirve, usando git y el README (`:33`).
 
 ### 5.3 Llevar cambios del método a proyectos ya montados

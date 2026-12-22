@@ -1,6 +1,6 @@
 ---
 name: retomar
-description: Resume en pocas líneas el estado del proyecto actual — qué está pasando, qué sigue y qué espera del autor — leyendo memory.md, el spec activo, el BACKLOG y git. Úsala cuando el autor pida «retomar», «¿dónde estamos?», «¿qué sigue?», «me perdí», o vuelva a un proyecto después de un tiempo. Solo lee: no cambia nada. Sirve también en proyectos sin el método.
+description: Resume en pocas líneas el estado del proyecto actual — una línea del tiempo con lo último que se hizo, lo que está en curso y lo que sigue, y qué espera del autor — leyendo memory.md, el spec activo, el BACKLOG y git. Úsala cuando el autor pida «retomar», «¿dónde estamos?», «¿qué sigue?», «me perdí», o vuelva a un proyecto después de un tiempo. Solo lee: no cambia nada. Sirve también en proyectos sin el método.
 allowed-tools:
   - Read
   - Glob
@@ -13,7 +13,7 @@ allowed-tools:
 
 # Retomar el contexto del proyecto
 
-El autor salta entre proyectos y vuelve sin recordar dónde se quedó. Dale en menos de un minuto de lectura **qué está pasando, qué sigue y qué espera de él**. Es una foto del estado, no un informe.
+El autor salta entre proyectos y vuelve sin recordar dónde se quedó. Dale en menos de un minuto de lectura **qué se hizo hace poco, qué está pasando, qué sigue y qué espera de él**. Es una foto del estado, no un informe.
 
 ## Reglas
 
@@ -27,7 +27,7 @@ El autor salta entre proyectos y vuelve sin recordar dónde se quedó. Dale en m
 1. `memory.md`: «Dónde estamos», «Siguiente», «Decisiones abiertas», «Pendientes del autor» y la línea «Spec activo: …».
 2. Del spec activo: el título de `spec.md` (`# Meta NNN — título`); `tasks.md` completo (línea 1: ¿plan autorizado?; las casillas, con su nombre, número obtenido y commit); de `clarify.md`, solo las preguntas con «Respuesta del autor: pendiente».
 3. `docs/BACKLOG.md`: solo el índice de lo abierto. Menciona las de prioridad alta.
-4. git: `git --no-optional-locks status --short --branch`, `git --no-optional-locks log --oneline -5 --format="%h %ad %s" --date=short` y `git --no-optional-locks stash list`.
+4. git: `git --no-optional-locks status --short --branch`, `git --no-optional-locks log --oneline -5 --format="%h %ad %s" --date=short` y `git --no-optional-locks stash list`. La fecha de una fase cerrada es la de su commit; si no está entre esos 5, `git --no-optional-locks log -1 --format=%ad --date=short <commit>`.
 5. El reporte más reciente en `Claude outputs/fases/` si existe (por fecha de modificación): solo su resumen.
 
 **Proyecto sin el método** (no hay `memory.md`): usa `CLAUDE.md`, las primeras líneas de `README.md`, un `TODO`, `BACKLOG` o `ROADMAP` si existe, y git. Dilo en la primera línea: «Este proyecto no usa el método; el resumen sale de git y del README».
@@ -49,17 +49,34 @@ Revísalo uno por uno; es la parte que más le sirve:
 - Una casilla de `tasks.md` sin nombre descriptivo (solo «nombre», el número o «parte 2»).
 - Un `stash` olvidado.
 
-## 4. La respuesta
+## 4. La línea del tiempo
 
-Con este formato, y nada antes:
+Es el centro de la respuesta: lo que se hizo, lo que se hace y lo que viene, en orden, una entrada por línea.
+
+- **Hecho** (`[x]`, las 2-3 más recientes, la más vieja arriba): las fases `[x]` del spec activo con su fecha y su commit. Si el spec lleva menos de 2 fases cerradas, completa con lo último del spec anterior o con commits de git. Sin spec ni método, los últimos commits.
+- **Ahora** (`>>`, una sola): la fase en curso con cuántas casillas lleva (`2/4 casillas`), o su estado si no avanza («esperando autorización», «hecha sin commit»). Si no hay fase en curso, lo que dice «Dónde estamos» de `memory.md`; si tampoco hay, `>>  ahora  nada en curso`.
+- **Sigue** (`[ ]`, 1-3): las fases siguientes del spec activo, en su orden; después, lo que dice «Siguiente» de `memory.md`; después, lo de prioridad alta del BACKLOG. La que no sale del spec dice su fuente entre paréntesis: `(memory.md)`, `(BACKLOG)`.
+
+Cada entrada lleva su número con título. Alinea las columnas y recorta los títulos largos para que cada línea quepa en ~80 columnas.
+
+## 5. La respuesta
+
+Con este formato, sin nada antes ni entre sus partes (la línea del tiempo, dentro de un bloque de código para que se alinee en cualquier consola):
+
+~~~
+## <proyecto> · último commit <fecha>
 
 ```
-## <proyecto> · último commit <fecha>
-**Ahora:** <meta con título> — <fase con nombre> (<estado: en curso / hecha sin commit / esperando autorización…>)
-**Lo último:** <1-3 líneas: lo que cerraron los últimos commits>
-**Sigue:** <1-3 pasos concretos, el primero con el comando exacto, por ejemplo «/fase 3.3 en claude --agent direccion»>
+[x] <MM-DD>  <fase o commit con título>        <commit>
+[x] <MM-DD>  <fase o commit con título>        <commit>
+>>  ahora    <fase con título>  (<estado o avance>)
+[ ] luego    <siguiente con título>
+[ ] luego    <siguiente con título>  (<fuente si no es el spec>)
+```
+
+**Comando:** <el comando exacto del siguiente paso, por ejemplo «/fase 3.3 en claude --agent direccion»>
 **Espera de ti:** <lista corta, o «nada»>
 **Ojo:** <lo que no cuadra; omite la línea si no hay nada>
-```
+~~~
 
-Si no hay spec activo, «Ahora» dice lo último que se cerró y «Sigue» lo que propone `memory.md` o el BACKLOG. Si no hay nada que leer (ni git ni documentos), dilo en una línea y para.
+Si no hay nada que leer (ni git ni documentos), dilo en una línea y para.
