@@ -9,11 +9,11 @@
 - **Baja:** espera a tener datos, o solo se hace si llega a estorbar.
 
 Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué haría falta para cerrarla.
-Última actualización: 2026-12-21 (se cierra B5; B3 suma la comprobación de huellas).
+Última actualización: 2026-12-21 (se añade B9).
 
 ## Índice de lo abierto
 
-*Alta: 0 · Media: 4 · Baja: 2.*
+*Alta: 0 · Media: 4 · Baja: 3.*
 
 - B2 · Falta el sandbox para probar el método · media
 - B3 · La coherencia entre SKILL.md y plantillas se revisa a mano · media
@@ -21,6 +21,7 @@ Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué har�
 - B7 · Ideas de otros sistemas de agentes que valdría llevar a las plantillas · media
 - B4 · El README solo cubre Windows · baja
 - B8 · Un panorama de todos los proyectos a la vez · baja
+- B9 · Las plantillas nombran `/metodo:retomar` y en BigDaddy se llama `/retomar` · baja
 
 ## Abiertos
 
@@ -69,6 +70,13 @@ Cada entrada dice qué es, por qué está pendiente, de dónde viene y qué har�
 - Por qué queda: el autor eligió el 2026-12-21 que `/metodo:retomar` cubra solo el proyecto actual (ADR-002 · El resumen para retomar vive en el plugin, no en las plantillas).
 - De dónde viene: el autor, al pedir el comando para retomar, 2026-12-21.
 - Qué haría falta: un argumento «todos» en `retomar`, o un script sin IA que lea la sección «Dónde estamos» de cada `memory.md`. Solo si el resumen por proyecto no basta.
+
+### B9 · Las plantillas nombran `/metodo:retomar` y en BigDaddy se llama `/retomar` · baja
+
+- Qué es: `direccion.md` (cambio 1.2.0-h de `actualizar-proyecto`), `iniciar-proyecto/SKILL.md` y el README nombran los comandos con el prefijo del plugin (`/metodo:retomar`). En BigDaddy las skills llegan por symlink y se llaman sin prefijo (`/retomar`, `/actualizar-proyecto`), así que el texto que se copia a los proyectos de esa máquina nombra un comando que ahí no existe con ese nombre.
+- Por qué queda: funciona igual, porque el comando lo escribe el autor y la excepción de la dirección se entiende; solo es un nombre que no cuadra. Afecta solo a BigDaddy; el equipo tiene el plugin instalado.
+- De dónde viene: el autor, al preparar la actualización de SegmentadorDicom, 2026-12-21.
+- Qué haría falta: elegir entre (a) que el texto diga «`/metodo:retomar` (o `/retomar` si la skill llega por symlink)», (b) que `iniciar-proyecto` y `actualizar-proyecto` escriban el nombre que exista en esa máquina (con prefijo si la skill se cargó como plugin), o (c) instalar el plugin también en BigDaddy y dejar los symlinks solo para editar. Si cambia el texto de una plantilla, lleva su entrada en §5 de `actualizar-proyecto/SKILL.md`.
 
 ## Cerrados
 
