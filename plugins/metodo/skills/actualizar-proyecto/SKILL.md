@@ -62,7 +62,7 @@ Cada cambio dice:
 
 ### 1.5.0 · 2026-12-22
 
-La dirección corre `/metodo:actualizar-metodo` cuando el autor la escribe: elige el momento seguro para pausar, actualiza el plugin y guía al autor por la actualización y de vuelta al trabajo (ADR-005 del método). La skill vive en el plugin; aquí solo cambia la excepción de la dirección.
+La dirección corre `/metodo:actualizar-metodo` cuando el autor la escribe: elige el momento seguro para pausar, actualiza el plugin y guía al autor por la actualización y de vuelta al trabajo (ADR-005 del método). La skill vive en el plugin; aquí solo cambia la excepción de la dirección. También corre `/metodo:checkpoint`, que marca con un tag cada avance presentado y dice qué hay desde el último (ADR-006 del método).
 
 #### 1.5.0-a · La dirección corre también `/metodo:actualizar-metodo`
 
@@ -70,6 +70,13 @@ La dirección corre `/metodo:actualizar-metodo` cuando el autor la escribe: elig
 - **Dónde:** la `description` del frontmatter y, en el cuerpo, la frase de la excepción a «no ejecutas skills».
 - **Texto:** en la `description`, «salvo `/metodo:retomar`, que solo lee.» pasa a «salvo `/metodo:retomar`, que solo lee, y `/metodo:actualizar-metodo`, que elige cuándo pausar para actualizar el método.». En el cuerpo, «La excepción es `/metodo:retomar` cuando el autor la escribe: solo lee y le resume dónde está el proyecto.» pasa a «Las excepciones son dos, y solo cuando el autor las escribe: `/metodo:retomar`, que solo lee y le resume dónde está el proyecto, y `/metodo:actualizar-metodo`, con la que eliges el momento seguro para pausar, actualizas el plugin y le das los pasos para actualizar el proyecto y volver.». Si el proyecto renombró el comando (sin el prefijo `metodo:`), usa su forma.
 - **Huella:** `/metodo:actualizar-metodo`
+
+#### 1.5.0-b · La dirección corre también `/metodo:checkpoint`
+
+- **Archivo:** `.claude/agents/direccion.md` (etapa 2).
+- **Dónde:** los mismos dos lugares de 1.5.0-a. Aplica 1.5.0-a antes.
+- **Texto:** en la `description`, «y `/metodo:actualizar-metodo`, que elige cuándo pausar para actualizar el método.» pasa a «`/metodo:actualizar-metodo`, que elige cuándo pausar para actualizar el método, y `/metodo:checkpoint`, que dice qué hay desde el último avance presentado.». En el cuerpo, «Las excepciones son dos» pasa a «Las excepciones son tres», el punto y la coma: «…`/metodo:retomar`, que solo lee y le resume dónde está el proyecto; `/metodo:actualizar-metodo`, con la que eliges el momento seguro para pausar, actualizas el plugin y le das los pasos para actualizar el proyecto y volver; y `/metodo:checkpoint`, que le dice qué se hizo desde el último avance que presentó y le da el tag para marcar el nuevo.». Si el proyecto usa los comandos sin el prefijo `metodo:`, usa su forma.
+- **Huella:** `/metodo:checkpoint`
 
 ### 1.4.0 · 2026-12-21
 

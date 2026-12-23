@@ -10,7 +10,7 @@
     {
       "name": "metodo",
       "source": "./plugins/metodo",
-      "description": "Skill iniciar-proyecto: monta constitución, CLAUDE.md, memory.md, specs, BACKLOG, agentes por papel, skills planear/fase/cerrar-fase y hooks. Skill retomar: resume qué pasa en el proyecto, qué sigue y qué espera del autor. Skill actualizar-proyecto: lleva a un proyecto ya montado los cambios de plantillas sin pisar lo suyo. Skill actualizar-metodo: elige cuándo pausar el trabajo para actualizar y guía hasta retomarlo."
+      "description": "Skill iniciar-proyecto: monta constitución, CLAUDE.md, memory.md, specs, BACKLOG, agentes por papel, skills planear/fase/cerrar-fase y hooks. Skill retomar: resume qué pasa en el proyecto, qué sigue y qué espera del autor. Skill actualizar-proyecto: lleva a un proyecto ya montado los cambios de plantillas sin pisar lo suyo. Skill actualizar-metodo: elige cuándo pausar el trabajo para actualizar y guía hasta retomarlo. Skill checkpoint: marca cada avance presentado y resume lo nuevo desde el último."
     }
   ]
 }

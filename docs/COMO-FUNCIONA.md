@@ -131,9 +131,11 @@ direccion escribe spec.md --> Agent(planificacion) «/planear NNN»
 
 `/metodo:retomar` es de solo lectura; sus herramientas están limitadas a Read, Glob, Grep y git de lectura (`plugins/metodo/skills/retomar/SKILL.md:4-11`).
 
-- **Qué lee:** `memory.md`, el spec activo, el índice del BACKLOG, git y el último reporte (`:25-31`).
-- **Qué responde:** una línea del tiempo (2-3 cosas hechas, la que está en curso y 1-3 que siguen, `:52-60`) y debajo «Comando / Espera de ti / Ojo» (`:62-82`).
+- **Qué lee:** `memory.md`, el spec activo, el índice del BACKLOG, git, el último reporte y el último checkpoint (`:26-33`).
+- **Qué responde:** una línea del tiempo (2-3 cosas hechas, la que está en curso y 1-3 que siguen, `:54-62`) y debajo «Comando / Espera de ti / Ojo» (`:64-87`).
 - **Sin el método:** también sirve, usando git y el README (`:33`).
+
+**Checkpoints.** `/metodo:checkpoint` (`plugins/metodo/skills/checkpoint/SKILL.md`) resume lo nuevo desde el último tag `checkpoint/AAAA-MM-DD`: las fases y metas cerradas, los ADR, el BACKLOG y los commits, en lenguaje llano y con su referencia. Con `marcar` deja el resumen en `Claude outputs/checkpoints/` y da el `git tag -a … -F …` para el autor. `retomar` muestra el último checkpoint arriba de la línea del tiempo (ADR-006).
 
 ### 5.3 Llevar cambios del método a proyectos ya montados
 

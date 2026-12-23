@@ -13,6 +13,7 @@ Estados posibles: `propuesto` · `aceptado` · `superseded por ADR-MMM`
 - ADR-003 · Los cambios llegan a los proyectos ya montados con una skill que trae su lista · 2026-12-21 · aceptado
 - ADR-004 · El modelo de cada fase sale de su peso en el plan · 2026-12-21 · aceptado
 - ADR-005 · Actualizar el método a mitad del trabajo con una pausa guiada · 2026-12-22 · aceptado
+- ADR-006 · Cada avance presentado queda como un tag de git · 2026-12-22 · aceptado
 
 ---
 
@@ -87,3 +88,21 @@ Estados posibles: `propuesto` · `aceptado` · `superseded por ADR-MMM`
 **Alternativas descartadas.** Que la misma skill actualice las plantillas: no puede leer la lista de cambios de `actualizar-proyecto` (ADR-003), y la sesión tendría que reiniciarse igual para cargar los agentes nuevos. Anotar la pausa pendiente en `memory.md`: deja el árbol sucio en medio de la fase y el commit que propone el reporte no lo incluiría. Si la sesión se cierra antes del punto seguro, el autor vuelve a escribir el comando. Que el autor corra `claude plugin update`: es una intervención más sin ganancia, porque el plugin es de la máquina y no del proyecto.
 
 **Consecuencias.** El autor escribe un comando y pega tres bloques; solo intervienen él en lo que el método o Claude Code exigen (autorizar, hacer el commit y los dos reinicios). Gasta tokens en el diagnóstico. En una máquina donde las skills llegan por symlink (BigDaddy), no hay plugin que actualizar y la versión no se compara: se pasa siempre a `actualizar-proyecto`, que decide por huella. Si `claude plugin update` cambia su salida o el nombre del marketplace no es `metodo-claude`, la skill toma el que muestra `claude plugin list`.
+
+## ADR-006 · Cada avance presentado queda como un tag de git · 2026-12-22 · aceptado
+
+**Contexto.** El autor presenta avances a sus superiores y, cuando le piden uno nuevo, no sabe con exactitud qué presentó la última vez ni qué se hizo después. Corre el riesgo de repetir cosas o de olvidar otras. `memory.md`, los specs y git dicen qué se hizo, pero no dónde quedó cada presentación. Una skill no lee fuera de la carpeta del proyecto (ADR-003), así que esto va por proyecto.
+
+**Decisión.** Una skill del plugin, `/metodo:checkpoint` (`disable-model-invocation: true`).
+- **Sin argumentos** solo lee. Busca el último tag `checkpoint/AAAA-MM-DD` y resume lo nuevo hasta `HEAD`: las fases y metas cerradas en `tasks.md`, los ADR y las entradas del BACKLOG del diff, y los commits sueltos que cambian algo visible. Cada punto va en lenguaje llano con su referencia entre paréntesis. Aparte va lo que está en curso, y al final, en una línea, lo ya presentado.
+- **Con `marcar "<a quién y qué>"`** escribe ese resumen en `Claude outputs/checkpoints/<fecha>.md` y le da al autor el bloque `git tag -a … -F …` más el push del tag, si hay remoto.
+- **Una fecha opcional** pone la marca en el último commit de un avance pasado: así se arranca en un proyecto que ya presentó antes.
+
+El tag es la única fuente: su mensaje es lo presentado. El archivo, fuera de git, es una copia para pegar en la presentación. `/metodo:retomar` muestra «Último checkpoint» arriba de la línea del tiempo, y la dirección suma la skill a su excepción (1.5.0-b de `actualizar-proyecto`).
+
+**Alternativas descartadas.**
+- `docs/AVANCES.md` en cada proyecto: más legible, pero es una plantilla nueva, pide un commit en cada avance y el commit exacto hay que anotarlo a mano.
+- Tag y archivo versionado a la vez: la misma información en dos lugares.
+- Que la skill cree el tag: la dirección usa git de solo lectura, y un tag subido es difícil de quitar sin que se note.
+
+**Consecuencias.** No cambia ninguna plantilla salvo la excepción de la dirección, y sirve en proyectos sin el método. Los tags no viajan con `git push` normal: el bloque incluye `git push origin checkpoint/<fecha>`. En otra máquina hay que `git fetch --tags` para verlos. Un tag creado para un avance pasado tiene fecha de creación de hoy; por eso se ordenan por nombre y no por fecha. Un avance que abarca varios proyectos se marca en cada uno; el panorama de todos queda en B8 · Un panorama de todos los proyectos a la vez.

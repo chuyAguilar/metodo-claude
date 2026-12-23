@@ -112,6 +112,20 @@ Si vuelves al proyecto y no recuerdas dónde ibas, dentro de Claude Code:
 
 Te dice qué está pasando, qué sigue y qué espera de ti. Solo lee: no cambia nada.
 
+### Antes de presentar un avance
+
+```text
+/metodo:checkpoint
+```
+
+Te dice qué se hizo desde el último avance que presentaste, en lenguaje para presentar, y qué está a medias. Después de presentar, márcalo:
+
+```text
+/metodo:checkpoint marcar "Avance a dirección: el exportador PDF"
+```
+
+Te da el comando que deja la marca en git. La primera vez, si ya habías presentado antes, dile la fecha: `/metodo:checkpoint marcar "Avance a dirección" 2026-12-15`.
+
 ## 9. Cuando haya cambios del método
 
 Te avisarán con el número de la versión nueva (por ejemplo, «ya está la 1.1.0»).

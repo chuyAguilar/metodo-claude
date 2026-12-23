@@ -9,6 +9,7 @@ allowed-tools:
   - Bash(git --no-optional-locks log *)
   - Bash(git --no-optional-locks diff *)
   - Bash(git --no-optional-locks stash list *)
+  - Bash(git --no-optional-locks tag --list *)
 ---
 
 # Retomar el contexto del proyecto
@@ -29,6 +30,7 @@ El autor salta entre proyectos y vuelve sin recordar dónde se quedó. Dale en m
 3. `docs/BACKLOG.md`: solo el índice de lo abierto. Menciona las de prioridad alta.
 4. git: `git --no-optional-locks status --short --branch`, `git --no-optional-locks log --oneline -5 --format="%h %ad %s" --date=short` y `git --no-optional-locks stash list`. La fecha de una fase cerrada es la de su commit; si no está entre esos 5, `git --no-optional-locks log -1 --format=%ad --date=short <commit>`.
 5. El reporte más reciente en `Claude outputs/fases/` si existe (por fecha de modificación): solo su resumen.
+6. El último avance presentado: `git --no-optional-locks tag --list "checkpoint/*" --sort=-refname --format="%(refname:short) %(contents:subject)"`, la primera línea, y cuántos commits hay desde él (`git --no-optional-locks log --oneline <tag>..HEAD`). Lo marca `/metodo:checkpoint`.
 
 **Proyecto sin el método** (no hay `memory.md`): usa `CLAUDE.md`, las primeras líneas de `README.md`, un `TODO`, `BACKLOG` o `ROADMAP` si existe, y git. Dilo en la primera línea: «Este proyecto no usa el método; el resumen sale de git y del README».
 
@@ -65,6 +67,7 @@ Con este formato, sin nada antes ni entre sus partes (la línea del tiempo, dent
 
 ~~~
 ## <proyecto> · último commit <fecha>
+Último checkpoint: <MM-DD> (<a quién y qué>) · <n> commits desde entonces
 
 ```
 [x] <MM-DD>  <fase o commit con título>        <commit>
@@ -78,5 +81,7 @@ Con este formato, sin nada antes ni entre sus partes (la línea del tiempo, dent
 **Espera de ti:** <lista corta, o «nada»>
 **Ojo:** <lo que no cuadra; omite la línea si no hay nada>
 ~~~
+
+La línea «Último checkpoint» se omite si el proyecto no tiene ningún tag `checkpoint/*`.
 
 Si no hay nada que leer (ni git ni documentos), dilo en una línea y para.
